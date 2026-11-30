@@ -1,0 +1,50 @@
+{
+  "name": "출석체크 시연 데모",
+  "short_name": "출석데모",
+  "description": "강의 시연·체험용 출석부 데모 — 가상 관원 12명 샘플. 출석·지각·결석 기록, 보호자 연락처와 자동 문자, 월간 현황과 CSV 백업을 그대로 체험할 수 있습니다. 인터넷 없이도 열립니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "theme_color": "#152238",
+  "background_color": "#eef1f7",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "오늘 출석부",
+      "short_name": "출석부",
+      "url": "./?tab=list",
+      "icons": [{ "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

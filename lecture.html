@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#101d33">
+<meta name="description" content="AI 디지털 창작교육 지도사 1급 과정 · 4차시 독립 교육과정 포트폴리오. HTML 하나로 만드는 우리 현장 출석체크 웹앱.">
+<title>출석체크 웹앱 1~4차시 강의안 포트폴리오 | 해동검도·택견전수관</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+:root{
+  --ink:#101d33; --ink2:#33425c; --sub:#64718a; --line:#e2e8f2; --line2:#edf1f8;
+  --bg:#f3f6fb; --card:#fff;
+  --green:#0c8149; --green-bg:#e7f6ee; --green-line:#bfe4cf;
+  --amber:#9c6503; --amber-bg:#fdf4e2; --amber-line:#f0d9a8;
+  --red:#b5382f; --red-bg:#fdeeec; --red-line:#f3c7c2;
+  --blue:#2a54c4; --blue-bg:#e9efff; --blue-line:#c8d5f6;
+  --violet:#5849b2; --violet-bg:#efedfd; --violet-line:#d6d0f6;
+  --r:18px;
+  --shadow:0 1px 2px rgba(16,29,51,.05),0 10px 26px rgba(16,29,51,.06);
+  --maxw:1080px;
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;
+  font-size:15.5px; line-height:1.62; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+}
+p,li,dd,dt,h1,h2,h3,h4,summary,td,th{word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:var(--blue)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:99;border-radius:0 0 12px 0}
+.skip:focus{left:0}
+
+/* ── header ─────────────────────────────── */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.top-in{max-width:var(--maxw);margin:0 auto;padding:11px 20px 7px;display:flex;align-items:center;gap:12px}
+.mark{width:38px;height:38px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#2a54c4,#101d33);color:#fff;font-size:15px;font-weight:900;letter-spacing:-.06em}
+.brand{flex:1;min-width:0}
+.brand .eyebrow{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:0;line-height:1.3}
+.brand h1{font-size:16.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-top:2px}
+.brand h1 .thin{font-weight:700;color:var(--ink2)}
+.top-actions{display:flex;gap:6px;flex:none}
+.print-btn{height:36px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+  font-size:12.5px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:5px;flex:none}
+.print-btn .pi{font-size:13px;line-height:1}
+.print-btn .pm{display:none}
+.print-btn:hover{background:#f5f8ff;border-color:var(--blue-line);color:var(--blue)}
+
+.tabs{max-width:var(--maxw);margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;padding:9px 13px 11px;border-bottom:3px solid transparent;
+  font-size:13.5px;font-weight:800;color:var(--sub);white-space:nowrap;letter-spacing:-.02em;border-radius:9px 9px 0 0}
+.tab:hover{color:var(--ink);background:rgba(42,84,196,.05)}
+.tab.on{color:var(--ink);border-bottom-color:var(--blue);background:linear-gradient(180deg,rgba(42,84,196,0),rgba(42,84,196,.08))}
+.tab .n{font-size:11px;color:var(--blue);font-weight:900;margin-right:4px}
+
+/* ── layout ─────────────────────────────── */
+main{max-width:var(--maxw);margin:0 auto;padding:22px 20px 100px}
+.panel[hidden]{display:none}
+.panel{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec{margin:0 0 26px}
+.sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.sec-h h2{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.sec-h .hint{font-size:12.5px;color:var(--sub);font-weight:700}
+.kicker{font-size:11.5px;font-weight:900;color:var(--blue);letter-spacing:.06em;margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:18px 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.muted{color:var(--sub)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+strong{font-weight:800}
+
+/* ── hero ───────────────────────────────── */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:clamp(24px,4vw,40px);color:#fff;
+  background:
+    radial-gradient(1000px 380px at 88% -10%, rgba(94,146,255,.55), transparent 62%),
+    radial-gradient(700px 320px at 0% 110%, rgba(12,129,73,.45), transparent 60%),
+    linear-gradient(135deg,#101d33 0%,#16294a 55%,#20396b 100%);
+  box-shadow:0 18px 44px rgba(16,29,51,.22)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:radial-gradient(700px 340px at 78% 12%,#000,transparent 72%);
+  -webkit-mask-image:radial-gradient(700px 340px at 78% 12%,#000,transparent 72%)}
+.hero>*{position:relative;z-index:1}
+.hero .htag{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+.hero h2{font-size:clamp(23px,4.4vw,35px);line-height:1.28;font-weight:900;letter-spacing:-.045em;margin:14px 0 10px}
+.hero h2 em{font-style:normal;color:#9cc4ff}
+.hero p.lead{font-size:clamp(13.5px,2vw,15px);line-height:1.72;color:#d6e2f7;max-width:66ch;font-weight:500}
+.hero .hline{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hero .chip{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);border-radius:10px;
+  padding:7px 11px;font-size:12px;font-weight:700;color:#eaf1ff}
+.hero .chip b{font-weight:900;color:#fff}
+.hero .chip.g{background:rgba(20,170,100,.24);border-color:rgba(120,226,170,.4)}
+
+/* metas */
+.metas{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px;margin-top:16px}
+.meta{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.meta dt{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:.04em;margin-bottom:3px}
+.meta dd{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.45}
+.meta dd span{display:block;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:0;margin-top:2px}
+
+/* ── 8 steps ────────────────────────────── */
+.stages{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.st{position:relative;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 8px 10px;text-align:center}
+.st b{display:block;font-size:10.5px;font-weight:900;color:var(--blue);letter-spacing:0}
+.st .nm{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.03em;margin:1px 0 2px}
+.st .sb{display:block;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.35;letter-spacing:-.02em}
+.st .ls{display:block;margin-top:5px;font-size:10px;font-weight:900;color:#9aa5ba}
+.st.on{background:linear-gradient(180deg,#f5f8ff,#e9efff);border-color:var(--blue-line);box-shadow:0 2px 10px rgba(42,84,196,.12)}
+.st.on b{color:var(--blue)}
+.st.on .ls{color:var(--blue)}
+.st.done{background:#f6fbf8;border-color:var(--green-line)}
+.st.done b,.st.done .ls{color:var(--green)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11.5px;font-weight:800;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend .lg-on{background:var(--blue-bg);border:1px solid var(--blue-line)}
+.legend .lg-done{background:#f6fbf8;border:1px solid var(--green-line)}
+.legend .lg-off{background:#fff;border:1px solid var(--line)}
+
+/* ── lesson cards (overview) ────────────── */
+.lcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lcard{position:relative;display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r);padding:17px 18px;box-shadow:var(--shadow);text-align:left}
+.lcard:hover{border-color:var(--blue-line);box-shadow:0 10px 28px rgba(42,84,196,.13);transform:translateY(-1px)}
+.lcard{transition:transform .14s,box-shadow .14s,border-color .14s}
+.lcard .no{display:flex;align-items:center;gap:8px}
+.lcard .no i{width:26px;height:26px;border-radius:9px;background:var(--ink);color:#fff;font-size:13px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;font-style:normal}
+.lcard .no span{font-size:11.5px;font-weight:800;color:var(--sub)}
+.lcard h3{font-size:17px;font-weight:900;letter-spacing:-.035em;line-height:1.35}
+.lcard .goal{font-size:13px;color:var(--ink2);font-weight:600;line-height:1.6}
+.lcard .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.lcard .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;
+  border-top:1px dashed var(--line);font-size:11.5px;font-weight:800;color:var(--sub)}
+.lcard .go{color:var(--blue)}
+
+/* badges */
+.b{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;line-height:1.2;
+  padding:4px 9px;border-radius:999px;background:#f2f5fa;color:var(--ink2);border:1px solid transparent;letter-spacing:-.01em}
+.b.v{background:var(--violet-bg);color:var(--violet);border-color:var(--violet-line)}
+.b.bl{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-line)}
+.b.g{background:var(--green-bg);color:var(--green);border-color:var(--green-line)}
+.b.a{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-line)}
+.b.r{background:var(--red-bg);color:var(--red);border-color:var(--red-line)}
+
+/* ── facilitation 3 axes ────────────────── */
+.axes{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.axis{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow)}
+.axis .ah{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.axis .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.axis h3{font-size:15px;font-weight:900;letter-spacing:-.03em}
+.axis p{font-size:12.5px;color:var(--ink2);font-weight:600;line-height:1.62}
+.axis ul{margin:8px 0 0;padding-left:0;list-style:none;display:grid;gap:4px}
+.axis li{font-size:12px;font-weight:700;color:var(--sub);padding-left:12px;position:relative}
+.axis li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:#c3cddf}
+
+/* ── tables ─────────────────────────────── */
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px;min-width:660px}
+table.t th{background:#f5f8fd;color:var(--ink2);font-size:11.5px;font-weight:900;text-align:left;
+  padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:0}
+table.t td{padding:10px;border-bottom:1px solid var(--line2);vertical-align:top;font-weight:600;color:var(--ink2);line-height:1.55}
+table.t tr:last-child td{border-bottom:0}
+table.t td.c{text-align:center;font-weight:800;color:var(--ink)}
+table.t td.k{font-weight:800;color:var(--ink);white-space:nowrap}
+table.t tbody tr:hover td{background:#fafcff}
+
+/* ── lesson page ────────────────────────── */
+.lhead{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:22px;color:#fff;
+  background:linear-gradient(135deg,#16294a,#24406e 70%,#2a54c4);box-shadow:0 14px 34px rgba(16,29,51,.18)}
+.lhead .lnum{flex:none;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:900;letter-spacing:-.05em}
+.lhead .eyebrow{font-size:11.5px;font-weight:800;color:#bcd4ff}
+.lhead h2{font-size:clamp(20px,3.4vw,27px);font-weight:900;letter-spacing:-.045em;line-height:1.3;margin:3px 0 6px}
+.lhead p{font-size:13px;color:#d8e4f8;font-weight:600;line-height:1.66;max-width:70ch}
+.lhead .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lhead .chips span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:8px;
+  padding:4px 9px;font-size:11px;font-weight:800;color:#eaf1ff}
+
+.stagefocus{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 4px}
+.stagefocus .f{font-size:11px;font-weight:900;color:var(--sub);letter-spacing:.04em;margin-right:2px}
+.stagefocus .s{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:800;background:#fff;border:1px solid var(--line);color:#9aa5ba}
+.stagefocus .s b{font-size:10px;font-weight:900;color:inherit}
+.stagefocus .s.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.stagefocus .s.side{background:var(--green-bg);border-color:var(--green-line);color:var(--green)}
+
+.trio{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-top:14px}
+.box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.box h3{font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.04em;margin-bottom:7px}
+.box ul{padding-left:16px;display:grid;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.55}
+.box ul li::marker{color:var(--blue)}
+.box p{font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.6}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--blue-line),var(--line))}
+.tl>li{position:relative;padding:0 0 16px}
+.tl>li::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;
+  background:#fff;border:2.5px solid var(--blue);box-shadow:0 0 0 3px var(--bg)}
+.tl>li:last-child{padding-bottom:0}
+.tl .tt{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tl .min{font-size:11.5px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;padding:3px 9px;
+  font-variant-numeric:tabular-nums}
+.tl .min.soft{background:#eef1f7;color:var(--ink2)}
+.tl h4{font-size:15.5px;font-weight:900;letter-spacing:-.03em;margin:7px 0 5px;line-height:1.35}
+.tl p{font-size:13px;font-weight:600;color:var(--ink2);line-height:1.65}
+.tl p+p{margin-top:5px}
+.say{position:relative;margin:8px 0 0;padding:9px 12px 9px 13px;background:#f6f8fe;border-left:3px solid var(--blue);
+  border-radius:0 11px 11px 0;font-size:12.5px;font-weight:700;color:#24365a;line-height:1.6}
+.say>b:first-child{font-weight:900;color:var(--blue);font-size:11px;display:block;margin-bottom:2px;letter-spacing:.03em}
+.cal{margin:8px 0 0;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:700;line-height:1.6;border:1px solid}
+.cal>b:first-child{font-weight:900;font-size:11px;display:block;margin-bottom:2px;letter-spacing:.03em}
+.cal.tip{background:var(--green-bg);border-color:var(--green-line);color:#0a5c37}
+.cal.tip>b:first-child{color:var(--green)}
+.cal.warn{background:var(--amber-bg);border-color:var(--amber-line);color:#6f4a02}
+.cal.warn>b:first-child{color:var(--amber)}
+
+/* facilitation detail */
+.facil{background:linear-gradient(150deg,#f7f5ff,#eef3ff 60%,#fff);border:1px solid var(--violet-line);
+  border-radius:18px;padding:16px 18px}
+.facil .fh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.facil .fh h3{font-size:15px;font-weight:900;letter-spacing:-.03em}
+.facil dl{display:grid;grid-template-columns:88px 1fr;gap:7px 12px;margin:0;font-size:12.5px}
+.facil dt{font-weight:900;color:var(--violet);font-size:11.5px;padding-top:2px;letter-spacing:.02em}
+.facil dd{margin:0;font-weight:600;color:var(--ink2);line-height:1.6}
+.facil ol{margin:0;padding-left:17px;display:grid;gap:3px}
+.facil ol li::marker{color:var(--violet);font-weight:900}
+
+/* checklist */
+.ckbox{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 17px;box-shadow:var(--shadow)}
+.ckhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ckhead h3{font-size:14px;font-weight:900;letter-spacing:-.02em}
+.ckhead .cnt{font-size:12px;font-weight:900;color:var(--blue);background:var(--blue-bg);border-radius:999px;padding:3px 10px;
+  font-variant-numeric:tabular-nums}
+.ck{display:grid;gap:7px}
+.ck label{display:flex;gap:10px;align-items:flex-start;background:#fbfcfe;border:1px solid var(--line);
+  border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.55;cursor:pointer}
+.ck label:hover{background:#f5f8ff;border-color:var(--blue-line)}
+.ck input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border-radius:6px;
+  border:2px solid #c6d0e0;background:#fff;position:relative;cursor:pointer}
+.ck input:checked{background:var(--green);border-color:var(--green)}
+.ck input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(43deg)}
+.ck input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ck label:has(input:checked){background:var(--green-bg);border-color:var(--green-line);color:#0a5c37;text-decoration:line-through;text-decoration-color:rgba(12,129,73,.35)}
+
+/* reflect / quiz */
+.qwrap{display:grid;gap:9px}
+details.q{background:#fff;border:1px solid var(--line);border-radius:13px;padding:0;overflow:hidden}
+details.q summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:13px;font-weight:800;color:var(--ink);
+  display:flex;gap:9px;align-items:flex-start}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:6px;background:var(--blue-bg);
+  color:var(--blue);font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:1px}
+details.q summary::after{content:"정답 보기";margin-left:auto;flex:none;font-size:11px;font-weight:800;color:var(--blue);
+  background:#f4f7ff;border:1px solid var(--blue-line);border-radius:7px;padding:3px 7px;white-space:nowrap}
+details.q[open] summary::after{content:"접기";color:var(--sub);border-color:var(--line);background:#f5f7fb}
+details.q .ans{padding:0 14px 12px 43px;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.66;
+  border-top:1px dashed var(--line2);padding-top:9px;margin-top:0}
+details.q .ans b{color:var(--green);font-weight:900}
+
+/* misc blocks */
+.note{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px dashed #cfd9ea;border-radius:14px;
+  padding:12px 14px;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.65}
+.note .ic{flex:none;font-size:16px;line-height:1.3}
+.note b{font-weight:900;color:var(--ink)}
+.rule{height:1px;background:var(--line);border:0;margin:22px 0}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px}
+
+/* progress */
+.prog{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:12px 15px;box-shadow:var(--shadow)}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:#eef1f7;overflow:hidden;min-width:90px}
+.prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#0c8149,#2a54c4);transition:width .25s}
+.prog .txt{font-size:12px;font-weight:900;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* app tab */
+.statrow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:23px;font-weight:900;letter-spacing:-.05em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;font-weight:800;color:var(--sub);letter-spacing:-.02em}
+.stat.g b{color:var(--green)} .stat.bl b{color:var(--blue)} .stat.v b{color:var(--violet)}
+.stat.a b{color:var(--amber)} .stat.k b{color:var(--ink)}
+
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:11px}
+.fgrid>.f{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 14px;box-shadow:var(--shadow)}
+.fgrid .f .fi{font-size:15px;line-height:1;width:30px;height:30px;border-radius:9px;background:var(--blue-bg);
+  display:flex;align-items:center;justify-content:center;border:1px solid var(--blue-line)}
+.fgrid .f h3{font-size:14px;font-weight:900;letter-spacing:-.03em;margin:6px 0 3px;display:flex;align-items:center;gap:6px}
+.fgrid .f p{font-size:12px;font-weight:600;color:var(--ink2);line-height:1.6}
+.fgrid .f .why{display:block;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--green);background:var(--green-bg);
+  border-radius:8px;padding:5px 8px;line-height:1.5}
+
+.demo{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.phone{width:288px;margin:0 auto;background:#101d33;border-radius:36px;padding:9px;box-shadow:0 22px 44px rgba(16,29,51,.28)}
+.scr{background:#eef1f7;border-radius:28px;overflow:hidden;font-size:11px}
+.ph-top{background:#fff;padding:9px 11px 6px;display:flex;align-items:center;gap:7px}
+.ph-top .lg{width:22px;height:22px;border-radius:7px;background:linear-gradient(140deg,#2a54c4,#101d33);color:#fff;
+  font-size:8px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ph-top b{font-size:11px;font-weight:900;letter-spacing:-.03em;flex:1}
+.ph-top i{width:20px;height:20px;border-radius:50%;border:1px solid #e2e8f2;color:#64718a;font-style:normal;
+  font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;background:#fff}
+.ph-date{background:#fff;padding:2px 11px 7px;display:flex;align-items:center;gap:5px}
+.ph-date i{width:26px;height:26px;border-radius:8px;border:1px solid #e2e8f2;display:flex;align-items:center;justify-content:center;
+  color:#33425c;font-style:normal;font-weight:900;font-size:13px;background:#fff}
+.ph-date b{flex:1;text-align:center;font-size:12px;font-weight:900;letter-spacing:-.03em}
+.ph-sums{display:flex;gap:3px;padding:0 9px 7px;background:#fff}
+.ph-sums i{flex:1;font-style:normal;font-size:8.5px;font-weight:800;color:#64718a;background:#f7f9fd;border:1px solid #e2e8f2;
+  border-radius:7px;padding:3px 0;text-align:center;line-height:1.3}
+.ph-sums i b{display:block;font-size:11px;color:#101d33;font-weight:900}
+.ph-sums i.p b{color:#0c8149} .ph-sums i.l b{color:#9c6503} .ph-sums i.a b{color:#b5382f}
+.ph-s{background:#eef1f7;padding:7px 8px 4px}
+.ph-search{background:#fff;border:1px solid #e2e8f2;border-radius:8px;padding:6px 8px;font-size:9px;color:#8d98ac;font-weight:700}
+.ph-card{background:#fff;border-radius:10px;padding:7px 8px;margin-top:6px;border-left:3px solid #0c8149;box-shadow:0 1px 3px rgba(16,29,51,.07)}
+.ph-card.late{border-left-color:#9c6503}
+.ph-row{display:flex;align-items:baseline;gap:4px}
+.ph-row b{font-size:11px;font-weight:900;letter-spacing:-.03em}
+.ph-row span{font-size:8px;color:#8d98ac;font-weight:700}
+.ph-row em{margin-left:auto;font-style:normal;font-size:8px;font-weight:800;color:#33425c;border:1px solid #e2e8f2;
+  border-radius:5px;padding:2px 4px}
+.ph-btns{display:flex;gap:4px;margin-top:5px}
+.ph-btns i{flex:1;font-style:normal;font-size:9px;font-weight:900;text-align:center;padding:4px 0;border-radius:6px;
+  background:#f7f9fd;border:1px solid #e2e8f2;color:#33425c}
+.ph-btns i.on{background:#0c8149;border-color:#0c8149;color:#fff}
+.ph-btns i.onl{background:#9c6503;border-color:#9c6503;color:#fff}
+.ph-memo{margin-top:4px;font-size:8.5px;font-weight:800;color:#0a5c37;background:#e7f6ee;border-radius:6px;padding:3px 6px}
+.ph-tabs{display:flex;background:#fff;border-top:1px solid #e2e8f2;margin-top:7px}
+.ph-tabs i{flex:1;font-style:normal;text-align:center;font-size:8.5px;font-weight:800;color:#8d98ac;padding:6px 0 7px}
+.ph-tabs i.on{color:#2a54c4}
+
+.script{counter-reset:s}
+.script .step{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.script .step:last-child{border-bottom:0}
+.script .step .t{flex:none;width:48px;font-size:11px;font-weight:900;color:#fff;background:var(--ink);border-radius:8px;
+  height:24px;display:flex;align-items:center;justify-content:center}
+.script .step .c{flex:1;min-width:0}
+.script .step h4{font-size:13.5px;font-weight:900;letter-spacing:-.02em;margin-bottom:2px}
+.script .step p{font-size:12px;font-weight:600;color:var(--ink2);line-height:1.6}
+.script .step q{display:block;margin-top:4px;font-size:12px;font-weight:700;color:#24365a;background:#f6f8fe;
+  border-radius:8px;padding:6px 9px;quotes:"\201C" "\201D"}
+
+/* footer */
+footer{max-width:var(--maxw);margin:0 auto;padding:0 20px 40px;color:var(--sub);font-size:11.5px;font-weight:600;line-height:1.7}
+footer b{color:var(--ink2)}
+.foot-in{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* timer */
+.timer-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;
+  width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;
+  box-shadow:0 8px 22px rgba(16,29,51,.34);display:flex;align-items:center;justify-content:center}
+.timer-btn:hover{background:#1c3257}
+.timer-btn.running{background:var(--green)}
+.tpanel{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:71;
+  width:min(330px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 20px 54px rgba(16,29,51,.26);padding:14px 15px;display:none}
+.tpanel.on{display:block}
+.tpanel h3{font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center}
+.tpanel h3 button{border:0;background:none;color:var(--sub);font-size:15px;font-weight:900;padding:0 2px}
+.tdisp{font-size:38px;font-weight:900;letter-spacing:-.04em;text-align:center;font-variant-numeric:tabular-nums;
+  line-height:1.15;margin:6px 0 2px;color:var(--ink)}
+.tdisp.end{color:var(--red)}
+.tsub{text-align:center;font-size:11px;font-weight:800;color:var(--sub);margin-bottom:9px;min-height:16px}
+.tpre{display:flex;gap:5px;margin-bottom:8px}
+.tpre button{flex:1;height:30px;border-radius:8px;border:1px solid var(--line);background:#f8fafd;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.tpre button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tacts{display:flex;gap:6px}
+.tacts button{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:900;color:var(--ink2)}
+.tacts button.main{background:var(--ink);border-color:var(--ink);color:#fff}
+.tacts button.main.on{background:var(--amber);border-color:var(--amber)}
+.tnote{margin-top:8px;font-size:10.5px;font-weight:700;color:var(--sub);line-height:1.5}
+
+/* ── responsive ─────────────────────────── */
+@media screen and (max-width:900px){
+  .trio{grid-template-columns:1fr 1fr}
+  .trio .box:first-child{grid-column:1 / -1}
+  .demo{grid-template-columns:1fr}
+  .phone{margin-bottom:6px}
+  .statrow{grid-template-columns:repeat(3,1fr)}
+}
+@media screen and (max-width:720px){
+  body{font-size:15px}
+  main{padding:16px 14px 96px}
+  .top-in{padding:10px 14px 6px;gap:10px}
+  .brand .eyebrow{font-size:10px}
+  .brand h1{font-size:14.5px}
+  .mark{width:34px;height:34px;border-radius:10px;font-size:13px}
+  .print-btn .pl{display:none}
+  .print-btn .pm{display:inline}
+  .print-btn .pi{display:none}
+  .print-btn{padding:0 10px;font-size:11.5px}
+  .tabs{padding:0 8px}
+  .tab{padding:8px 11px 10px;font-size:12.5px}
+  .hero{border-radius:20px;padding:22px 18px}
+  .hero h2{margin:11px 0 8px}
+  .stages{grid-template-columns:repeat(4,1fr)}
+  /* 표 → 카드형으로 쌓기 (모바일에서 옆으로 넘기지 않도록) */
+  .scrollx{overflow-x:visible}
+  .card.scrollx{padding:10px}
+  table.t[data-stacked]{min-width:0;display:block;border-collapse:separate}
+  table.t[data-stacked] thead{display:none}
+  table.t[data-stacked] tbody{display:block}
+  table.t[data-stacked] tr{display:block;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:8px;background:#fff}
+  table.t[data-stacked] tr:last-child{margin-bottom:0}
+  table.t[data-stacked] td{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:3px 0;border:0;font-size:12.5px;line-height:1.55}
+  table.t[data-stacked] td::before{content:attr(data-label);font-size:10px;font-weight:900;color:var(--sub);padding-top:3px;letter-spacing:-.02em;word-break:keep-all}
+  table.t[data-stacked] tbody tr:hover td{background:transparent}
+  .metas{grid-template-columns:1fr 1fr}
+  .metas .meta:last-child{grid-column:1 / -1}
+  .hero h2{font-size:22px}
+  .grid2,.grid3,.axes,.lcards{grid-template-columns:1fr}
+  .trio,.statrow{grid-template-columns:1fr 1fr}
+  .trio .box:first-child{grid-column:1 / -1}
+  .lhead{padding:16px 15px;border-radius:18px;gap:12px}
+  .lhead .lnum{width:44px;height:44px;font-size:20px;border-radius:13px}
+  .lhead p{font-size:12.5px}
+  .pad{padding:15px 15px}
+  .facil dl{grid-template-columns:1fr;gap:3px}
+  .facil dt{margin-top:6px}
+  .tl{padding-left:22px}
+  .tl::before{left:6px}
+  .tl>li::before{left:-22px;width:11px;height:11px;border-width:2px}
+  .stat b{font-size:20px}
+  .stat span{font-size:10px}
+  .phone{width:268px}
+  .timer-btn{width:48px;height:48px;font-size:18px;right:13px}
+  .tpanel{right:13px;bottom:calc(72px + env(safe-area-inset-bottom));width:calc(100vw - 26px)}
+}
+@media screen and (max-width:380px){
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .trio,.statrow{grid-template-columns:1fr}
+  .hero .hline{gap:6px}
+  .hero .chip{font-size:11px;padding:6px 9px}
+}
+
+/* ── print ──────────────────────────────── */
+@media print{
+  @page{size:A4;margin:12mm 11mm}
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.5;color:#000}
+  .top{position:static;background:#fff;border-bottom:2px solid #000;backdrop-filter:none}
+  .tabs,.top-actions,.timer-btn,.tpanel,.skip,.legend{display:none!important}
+  .top-in{padding:0 0 6pt;max-width:none}
+  .brand .eyebrow{color:#000}
+  .brand h1{font-size:13pt}
+  .brand h1 .thin{color:#000}
+  main{max-width:none;padding:0}
+  .panel[hidden]{display:block!important}
+  .panel{animation:none}
+  .panel+.panel{page-break-before:always}
+  .hero{background:#fff!important;color:#000;box-shadow:none;border:1.5pt solid #000;border-radius:10pt;padding:14pt}
+  .hero::after{display:none}
+  .hero .htag{border:1px solid #000;color:#000;background:#fff}
+  .hero h2 em{color:#000}
+  .hero p.lead{color:#000}
+  .hero .chip{background:#fff;border:1px solid #555;color:#000}
+  .hero .chip b,.hero .chip.g b{color:#000}
+  .meta,.card,.box,.axis,.lcard,.ckbox,.fgrid>.f,.stat,.prog,.facil{box-shadow:none}
+  .meta{border:1px solid #999}
+  .card,.box,.axis,.lcard,.ckbox,.fgrid>.f,.stat,.facil,.q,.note{border-color:#999}
+  .lhead{background:#fff!important;color:#000;box-shadow:none;border:1.5pt solid #000;border-radius:10pt;padding:12pt}
+  .lhead .lnum{background:#fff;border:1pt solid #000;color:#000}
+  .lhead .eyebrow,.lhead p{color:#000}
+  .lhead .chips span{background:#fff;border:1px solid #555;color:#000}
+  .st{break-inside:avoid;border-color:#999}
+  .st.on{background:#eee}
+  .stagefocus .s{border-color:#999;color:#000}
+  .stagefocus .s.on{background:#000;color:#fff}
+  .tl>li{break-inside:avoid}
+  .say{background:#f4f4f4;border-left-color:#000;color:#000}
+  .say b{color:#000}
+  .cal{border-color:#999!important;background:#f7f7f7!important;color:#000!important}
+  .cal b{color:#000!important}
+  .facil{background:#fff}
+  .ck input{display:none}
+  .ck label{padding:4pt 8pt;border-color:#bbb;background:#fff}
+  .ck label:has(input:checked){text-decoration:none;background:#fff;color:#000}
+  details.q{border-color:#999}
+  details.q .ans{display:block}
+  details.q summary::after{display:none}
+  details.q .ans{page-break-inside:avoid}
+  .sec{break-inside:auto}
+  .box,.lcard,.meta,.ckbox,.axis,.fgrid>.f,.tl>li,.facil,.stat,.q,.note,details.q{break-inside:avoid}
+  table.t tr{break-inside:avoid}
+  table.t thead{break-after:avoid}
+  .scrollx{break-inside:auto;overflow:visible}
+  .sec-h{break-after:avoid}
+  .prog{display:none}
+  .phone{box-shadow:none;border:1pt solid #000}
+  .fgrid .f .why{background:#f2f2f2;color:#000}
+  .prog .bar{border:1px solid #999}
+  .prog .bar i{background:#000}
+  table.t{min-width:0;font-size:8.5pt}
+  table.t th{background:#eee;color:#000}
+  table.t td{color:#000}
+  a{color:#000;text-decoration:none}
+  footer{max-width:none;padding:0}
+  .foot-in{border-top:1px solid #000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tab-overview">본문으로 건너뛰기</a>
+
+<header class="top">
+  <div class="top-in">
+    <div class="mark" aria-hidden="true">출</div>
+    <div class="brand">
+      <div class="eyebrow">AI 디지털 창작교육 지도사 1급 · 4차시 독립 교육과정 포트폴리오</div>
+      <h1>HTML 하나로 만드는 <span class="thin">우리 현장 출석체크 웹앱</span></h1>
+    </div>
+    <div class="top-actions">
+      <button class="print-btn" id="printBtn" type="button" title="인쇄하거나 PDF로 저장" aria-label="인쇄하거나 PDF로 저장"><span class="pi" aria-hidden="true">🖨</span><span class="pm" aria-hidden="true">PDF</span><span class="pl">인쇄 · PDF</span></button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="강의안 목차">
+    <button class="tab on" role="tab" id="tabbtn-overview" aria-controls="tab-overview" aria-selected="true" data-tab="overview">전체 개요</button>
+    <button class="tab" role="tab" id="tabbtn-lesson1" aria-controls="tab-lesson1" aria-selected="false" tabindex="-1" data-tab="lesson1"><span class="n">1</span>1차시</button>
+    <button class="tab" role="tab" id="tabbtn-lesson2" aria-controls="tab-lesson2" aria-selected="false" tabindex="-1" data-tab="lesson2"><span class="n">2</span>2차시</button>
+    <button class="tab" role="tab" id="tabbtn-lesson3" aria-controls="tab-lesson3" aria-selected="false" tabindex="-1" data-tab="lesson3"><span class="n">3</span>3차시</button>
+    <button class="tab" role="tab" id="tabbtn-lesson4" aria-controls="tab-lesson4" aria-selected="false" tabindex="-1" data-tab="lesson4"><span class="n">4</span>4차시</button>
+    <button class="tab" role="tab" id="tabbtn-app" aria-controls="tab-app" aria-selected="false" tabindex="-1" data-tab="app">앱 기능 요약</button>
+  </nav>
+</header>
+
+<main>
+<!-- ══════════════════════ 전체 개요 ══════════════════════ -->
+<section class="panel" id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview" data-panel="overview">
+
+  <div class="hero">
+    <span class="htag">📑 4차시 독립 교육과정 · 개발 포트폴리오</span>
+    <h2>설치 없이, 링크 하나로.<br><em>내 현장에 딱 맞는</em> 출석체크 웹앱 만들기</h2>
+    <p class="lead">종이 출석부와 손으로 쓰던 문자를, 휴대폰 브라우저에서 바로 열리는 HTML 파일 하나로 바꾸는 4차시 과정입니다.
+      코딩 경험이 없어도 AI에게 정확히 요청하는 법을 배우고, 1차시에 설계한 문제를 4차시에 직접 시연하며 마무리합니다.</p>
+    <div class="hline">
+      <span class="chip"><b>4차시</b> · 총 330분(5시간 30분)</span>
+      <span class="chip"><b>8단계</b> 학습여정 전 과정</span>
+      <span class="chip g"><b>결과물</b> 실제 작동하는 HTML 앱</span>
+      <span class="chip"><b>발표</b> 5분 시연 + 포트폴리오</span>
+    </div>
+  </div>
+
+  <dl class="metas" style="margin-top:14px">
+    <div class="meta"><dt>과정 구분</dt><dd>4차시 독립 교육과정<span>단일 주제 완결형</span></dd></div>
+    <div class="meta"><dt>교육 대상</dt><dd>현장 운영자·교사<span>학원·도장·방과후·교실</span></dd></div>
+    <div class="meta"><dt>선수 조건</dt><dd>없음<span>크롬 설치 기기와 명단만</span></dd></div>
+    <div class="meta"><dt>수업 형태</dt><dd>실습 중심<span>개인 작업 + 2인 짝 활동</span></dd></div>
+    <div class="meta"><dt>최종 산출물</dt><dd>출석체크 앱 + 포트폴리오<span>명세서 · 테스트 기록 · 운영 루틴</span></dd></div>
+  </dl>
+
+  <div class="sec" style="margin-top:22px">
+    <div class="sec-h"><h2>이 과정이 바꾸려는 것</h2><span class="hint">문제 → 설계 → 구현 → 현장</span></div>
+    <div class="grid3">
+      <div class="box">
+        <h3>BEFORE · 지금의 모습</h3>
+        <p>수업 시작 전 종이 출석부에 이름을 찾아 동그라미를 치고, 결석한 관원의 보호자에게 보낼 문자를 매번 새로 씁니다.
+          한 달이 지나면 “지난주 수요일 누가 빠졌지?”를 다시 세어야 하고, 그 기록은 책상 위에만 남습니다.</p>
+      </div>
+      <div class="box">
+        <h3>DURING · 4차시에서 하는 일</h3>
+        <p>내 현장의 불편을 먼저 말하고(연결), 직접 겪어 보고(경험), 좋은 앱의 기준으로 정리한 뒤(개념화),
+          AI에게 정확히 요청해 만들고(연습), 실제로 써 보고(성찰) 설명할 수 있게(인출) 다듬습니다.</p>
+      </div>
+      <div class="box">
+        <h3>AFTER · 수료 후의 모습</h3>
+        <p>수업 시작 3분이면 출석이 끝나고, 결석 사유는 그 자리에서 기록되며, 학부모 문자는 상태와 사유에 맞춰 자동으로 채워집니다.
+          월말에는 CSV 한 장으로 정리되고, 백업 파일 하나로 기기를 바꿔도 기록이 남습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>경험이 배움이 되는 8단계 학습 여정</h2><span class="hint">4차시에 걸쳐 8단계를 한 바퀴</span></div>
+    <div class="card pad">
+      <div class="stages" aria-label="8단계 학습여정">
+        <div class="st" data-stage="1"><b>①</b><span class="nm">연결</span><span class="sb">지금, 나와<br>연결하기</span><span class="ls">1차시</span></div>
+        <div class="st" data-stage="2"><b>②</b><span class="nm">경험</span><span class="sb">먼저<br>경험하기</span><span class="ls">1차시</span></div>
+        <div class="st" data-stage="3"><b>③</b><span class="nm">개념화</span><span class="sb">패턴을 개념으로<br>정리하기</span><span class="ls">1·2차시</span></div>
+        <div class="st" data-stage="4"><b>④</b><span class="nm">연습</span><span class="sb">직접 해보기<br>해보기·만들어보기</span><span class="ls">2·3차시</span></div>
+        <div class="st" data-stage="5"><b>⑤</b><span class="nm">성찰</span><span class="sb">결과를<br>돌아보기</span><span class="ls">3차시</span></div>
+        <div class="st" data-stage="6"><b>⑥</b><span class="nm">인출</span><span class="sb">기억에서 꺼내기<br>연습문제</span><span class="ls">3·4차시</span></div>
+        <div class="st" data-stage="7"><b>⑦</b><span class="nm">전이</span><span class="sb">세상에 적용하기<br>현장적용</span><span class="ls">4차시</span></div>
+        <div class="st" data-stage="8"><b>⑧</b><span class="nm">통합</span><span class="sb">나의 배움으로<br>완성하기</span><span class="ls">4차시</span></div>
+      </div>
+      <div class="legend">
+        <span><i class="lg-on"></i>해당 차시의 중심 단계</span>
+        <span><i class="lg-done"></i>이어받거나 다시 쓰는 단계</span>
+        <span><i class="lg-off"></i>아직 다루지 않은 단계</span>
+      </div>
+      <p class="small muted" style="margin-top:12px;font-weight:700">
+        “배움은 경험에서 시작되고, 행동으로 완성된다.” — 8단계는 지식 전달이 아니라 <b>경험 → 개념 → 수행 → 행동</b>의 흐름으로 배치했습니다.
+        각 차시는 앞 단계를 딛고 다음 단계로 넘어가며, 4차시 마지막에 모든 단계가 하나의 발표로 통합됩니다.
+      </p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>8단계의 정의와 이 과정의 배치</h2><span class="hint">단계마다 ‘하는 일 → 핵심 질문 → 우리 수업’</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead><tr><th>단계</th><th>학습여정에서 하는 일</th><th>핵심 질문</th><th>이 과정에서</th></tr></thead>
+        <tbody>
+          <tr><td class="k">① 연결</td><td>학습자의 관심·동기·사전지식과 오늘의 학습을 연결한다.</td><td>“왜, 내가 이것을 배워야 할까?”</td><td>1차시 · 경험 질문 Opener</td></tr>
+          <tr><td class="k">② 경험</td><td>경험을 돌아보게 하고, 사례·본보기·데이터를 먼저 만나게 한다.</td><td>“지금 내게 이 문제는 왜 일어났을까?”</td><td>1차시 · 종이 출석부·기존 앱 체험</td></tr>
+          <tr><td class="k">③ 개념화</td><td>경험에서 발견한 배움을 이론·원리·모델로 정리한다.</td><td>“무엇이 반복되는 패턴인가?”</td><td>1차시 좋은 앱 3요소 · 2차시 단일 HTML 구조</td></tr>
+          <tr><td class="k">④ 연습</td><td>개념을 직접 사용해 본다. (해보기·풀어보기·만들어보기·적용해보기)</td><td>“직접 해 보면 무엇이 되는가?”</td><td>2차시 5단계 구현 · 3차시 현장 기능 적용</td></tr>
+          <tr><td class="k">⑤ 성찰</td><td>수행 결과와 원인, 의미를 분석한다.</td><td>“왜 이런 결과가 나왔고, 무엇을 배웠나?”</td><td>3차시 · 본인 번호 실사용 테스트 기록</td></tr>
+          <tr><td class="k">⑥ 인출</td><td>자료 없이 핵심을 기억에서 꺼낸다.</td><td>“옆 사람에게 설명할 수 있는가?”</td><td>3차시 3원리 짝 설명·연습문제 · 4차시 미니 퀴즈</td></tr>
+          <tr><td class="k">⑦ 전이</td><td>새로운 상황과 실제 현장에 적용한다.</td><td>“내 현장에서는 어떻게 쓰나?”</td><td>4차시 · 홈 화면 추가, 운영 루틴 확정</td></tr>
+          <tr><td class="k">⑧ 통합</td><td>핵심과 행동을 묶어 학습을 마무리한다.</td><td>“배움을 행동으로 옮겼는가?”</td><td>4차시 · 5분 시연 발표와 동료 피드백</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:11px 14px;border-top:1px solid var(--line2);font-size:12px;font-weight:800;color:var(--sub)">
+        “배움은 경험에서 시작되고, 행동으로 완성된다.”
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>차시 한눈에 보기</h2><span class="hint">카드를 누르면 해당 차시로 이동합니다</span></div>
+    <div class="lcards">
+      <button class="lcard" type="button" data-goto="lesson1">
+        <span class="no"><i>1</i><span>60분 · ① 연결 → ② 경험 → ③ 개념화</span></span>
+        <h3>문제 발견과 앱 설계</h3>
+        <p class="goal">출석·연락의 불편을 내 경험에서 꺼내 말하고, 좋은 현장 앱의 3요소를 개념으로 세운 뒤 AI 요구사항 명세서를 완성한다.</p>
+        <span class="tags"><span class="b v">경험 질문 Opener</span><span class="b">포스트잇 분류</span><span class="b">2인 교차 검토</span></span>
+        <span class="foot"><span>산출물 · 요구사항 명세서 1장</span><span class="go">자세히 →</span></span>
+      </button>
+      <button class="lcard" type="button" data-goto="lesson2">
+        <span class="no"><i>2</i><span>90분 · ③ 개념화 → ④ 연습</span></span>
+        <h3>HTML 웹앱 기본 구현</h3>
+        <p class="goal">단일 HTML 파일의 구조를 이해하고, 명단·초성 검색·원터치 출석·사유 메모·일괄 출석을 직접 만들어 짝의 휴대폰에서 검증한다.</p>
+        <span class="tags"><span class="b bl">3단 프롬프트</span><span class="b">단계별 화면 확인</span><span class="b">짝 크로스 체험</span></span>
+        <span class="foot"><span>산출물 · 앱 v1 + 사용성 점검</span><span class="go">자세히 →</span></span>
+      </button>
+      <button class="lcard" type="button" data-goto="lesson3">
+        <span class="no"><i>3</i><span>90분 · ④ 연습 → ⑤ 성찰 → ⑥ 인출</span></span>
+        <h3>현장 기능 고도화와 성찰</h3>
+        <p class="goal">보호자 연락처와 상태별 문자 문구를 붙이고, 본인 번호로 실제 테스트한 결과를 근거로 ‘확인 후 전송’의 이유를 설명한다.</p>
+        <span class="tags"><span class="b v">A/B 예측 질문</span><span class="b">실사용 테스트</span><span class="b">짝 설명 인출</span></span>
+        <span class="foot"><span>산출물 · 앱 v2 + 테스트 기록지</span><span class="go">자세히 →</span></span>
+      </button>
+      <button class="lcard" type="button" data-goto="lesson4">
+        <span class="no"><i>4</i><span>90분 · ⑥ 인출 → ⑦ 전이 → ⑧ 통합</span></span>
+        <h3>현장 적용과 포트폴리오 발표</h3>
+        <p class="goal">크롬 홈 화면에 추가해 실제 운영 루틴을 확정하고, 문제→시연→현장 변화 구조로 5분 발표한 뒤 동료 피드백으로 마무리한다.</p>
+        <span class="tags"><span class="b g">홈 화면 추가</span><span class="b">운영 루틴 표</span><span class="b">Keep·Add·Next</span></span>
+        <span class="foot"><span>산출물 · 운영 루틴 1장 + 발표</span><span class="go">자세히 →</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>수업을 움직이는 세 축</h2><span class="hint">워크북 42~88쪽 실전 교수기법 · 연결 · 활동 · 참여</span></div>
+    <div class="axes">
+      <div class="axis">
+        <div class="ah"><span class="dot" style="background:#2a54c4"></span><h3>연결 Connection</h3></div>
+        <p>배우기 전에 ‘내 일’과 주제를 붙입니다. 질문 한 개로 시작해 30~60초 개인 메모, 2~3인 공유, 전체 2~3사례 순으로 좁혀 갑니다.</p>
+        <ul>
+          <li>1차시 · 경험 질문 Opener(p.42)</li>
+          <li>3차시 · A/B 사전예측 질문</li>
+          <li>매 차시 · 지난 산출물 1분 회상</li>
+        </ul>
+      </div>
+      <div class="axis">
+        <div class="ah"><span class="dot" style="background:#0c8149"></span><h3>활동 Activity</h3></div>
+        <p>설명을 줄이고 손을 움직입니다. 강사는 화면을 대신 눌러 주지 않고, 단계마다 ‘지금 화면 확인’ 규칙으로 진행을 통제합니다.</p>
+        <ul>
+          <li>포스트잇 불편 분류(1차시)</li>
+          <li>5단계 구현 미션(2차시)</li>
+          <li>본인 번호 실사용 테스트(3차시)</li>
+        </ul>
+      </div>
+      <div class="axis">
+        <div class="ah"><span class="dot" style="background:#5849b2"></span><h3>참여 Participation</h3></div>
+        <p>모두가 말할 자리를 만듭니다. 짝에게 설명하기, 교차 검토, 피드백 카드처럼 발표자를 소수로 남기지 않는 구조를 씁니다.</p>
+        <ul>
+          <li>2인 교차 검토(명세서)</li>
+          <li>짝 휴대폰 크로스 체험</li>
+          <li>Keep·Add·Next 피드백</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>과정 요약표</h2><span class="hint">인쇄·제출용</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead>
+          <tr><th>차시</th><th>8단계</th><th>핵심 활동</th><th>퍼실리테이션</th><th>산출물</th><th>시간</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">1차시<br><span class="muted small">문제 발견과 앱 설계</span></td>
+            <td>① 연결 · ② 경험 · ③ 개념화</td>
+            <td>경험 질문 Opener → 종이 출석부·기존 앱의 불편 분류 → 좋은 현장 앱 3요소 → AI 요구사항 명세서 작성</td>
+            <td>경험 질문 Opener(p.42) · 포스트잇 분류 · 2인 교차 검토</td>
+            <td>요구사항 명세서 1장</td>
+            <td class="c">60분</td>
+          </tr>
+          <tr>
+            <td class="k">2차시<br><span class="muted small">HTML 웹앱 기본 구현</span></td>
+            <td>③ 개념화 · ④ 연습</td>
+            <td>단일 HTML 구조 이해 → 5단계 구현(명단·초성 검색·원터치 출석·사유 메모·집계/백업) → 짝 휴대폰 교차 체험</td>
+            <td>3단 프롬프트 · 단계별 화면 확인 · 짝 도움</td>
+            <td>앱 v1 + 사용성 점검 기록</td>
+            <td class="c">90분</td>
+          </tr>
+          <tr>
+            <td class="k">3차시<br><span class="muted small">현장 기능 고도화와 성찰</span></td>
+            <td>④ 연습 · ⑤ 성찰 · ⑥ 인출</td>
+            <td>보호자 연락처 연결 → 상태별 문자 자동 문구 → 주간 공지 문구 커스터마이징 → 본인 번호 실사용 테스트 → 핵심 3원리 인출</td>
+            <td>A/B 사전예측 · 실사용 테스트 · 짝 설명</td>
+            <td>앱 v2 + 테스트 기록지</td>
+            <td class="c">90분</td>
+          </tr>
+          <tr>
+            <td class="k">4차시<br><span class="muted small">현장 적용과 발표</span></td>
+            <td>⑥ 인출 · ⑦ 전이 · ⑧ 통합</td>
+            <td>3문항 미니 퀴즈 → 홈 화면 추가·운영 루틴 확정 → 5분 시연 발표 → 동료 피드백과 통합 정리</td>
+            <td>타이머 발표 · Keep·Add·Next 피드백 카드</td>
+            <td>운영 루틴 1장 + 발표</td>
+            <td class="c">90분</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>평가 계획</h2><span class="hint">관찰 + 산출물 + 동료 피드백</span></div>
+    <div class="grid2">
+      <div class="box">
+        <h3>형성평가 · 과정 중</h3>
+        <ul>
+          <li><b>차시 체크리스트</b> — 각 차시 필수 수행 항목을 스스로 확인</li>
+          <li><b>산출물 확인</b> — 명세서 1장, 앱 v1·v2, 테스트 기록지</li>
+          <li><b>짝 피드백</b> — 교차 검토 1분, 개선점 1가지 합의</li>
+          <li><b>관찰</b> — 막힌 지점에서 스스로 질문을 바꾸는가</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>수행평가 · 마지막</h3>
+        <ul>
+          <li><b>시연</b> — 내 기기에서 앱을 열어 실제 조작으로 보여 주기(5분)</li>
+          <li><b>설명</b> — 문제 → 구현 → 현장 변화를 논리적으로 말하기</li>
+          <li><b>성찰</b> — 자동 발송 대신 확인 후 전송을 고른 이유 등 판단의 근거</li>
+          <li><b>포트폴리오</b> — 이 HTML 페이지 + 앱 파일(또는 링크)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card scrollx" style="margin-top:12px">
+      <table class="t">
+        <thead><tr><th>평가 요소</th><th>우수</th><th>보통</th><th>보완 필요</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="k">앱 완성도</td>
+            <td>명단·검색·출석·사유·집계·백업이 모두 작동하고, 짝의 기기에서도 깨지지 않는다.</td>
+            <td>핵심 기능은 작동하나 일부 기능이 미완성이거나 화면이 좁은 기기에서 불편하다.</td>
+            <td>앱이 열리지 않거나 저장·집계가 되지 않아 현장에서 쓰기 어렵다.</td>
+          </tr>
+          <tr>
+            <td class="k">현장 적합성</td>
+            <td>실제 수업 흐름(시작 3분·수업 후 1분)에 맞춰 루틴과 문구가 구체적으로 정해져 있다.</td>
+            <td>기능은 갖추었으나 언제 어떻게 쓸지 루틴이 부분적으로만 정해져 있다.</td>
+            <td>기능 나열에 그치고 내 현장의 상황과 연결되지 않는다.</td>
+          </tr>
+          <tr>
+            <td class="k">성찰의 깊이</td>
+            <td>실사용 결과를 근거로 장단점과 개선점을 말하고, 다음 행동을 정했다.</td>
+            <td>느낀 점은 있으나 근거가 약하고 개선점이 막연하다.</td>
+            <td>결과를 돌아보지 않고 성공/실패로만 정리한다.</td>
+          </tr>
+          <tr>
+            <td class="k">발표·전달</td>
+            <td>시간 안에 문제→시연→변화를 보여 주고 질문에 근거 있게 답한다.</td>
+            <td>내용은 전달되나 시간 배분이나 시연이 매끄럽지 않다.</td>
+            <td>시연 없이 설명만 하거나 시간을 크게 넘긴다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>발표 10분 구성</h2><span class="hint">4차시 통합 발표 또는 과정 최종 발표용</span></div>
+    <div class="grid2">
+      <div class="box">
+        <h3>시간 배분</h3>
+        <ul>
+          <li><b>0:00–1:30</b> 내 현장의 문제 — 숫자와 장면으로</li>
+          <li><b>1:30–4:00</b> 4차시 여정 — 어떤 단계에서 무엇을 배웠나</li>
+          <li><b>4:00–7:30</b> 앱 시연 — 출석 → 사유 → 문자 → 월간</li>
+          <li><b>7:30–9:00</b> 현장의 변화와 성찰</li>
+          <li><b>9:00–10:00</b> 다음 확장과 질문 받기</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>이 페이지를 발표에 쓰는 법</h3>
+        <ul>
+          <li>상단 탭으로 <b>전체 개요 → 차시</b>를 바로 전환하며 진행</li>
+          <li>PC·빔에서는 차시 탭을, 휴대폰에서는 개요를 띄워 두기</li>
+          <li>오른쪽 아래 <b>⏱ 타이머</b>로 5분·10분을 재기</li>
+          <li>발표 후 <b>인쇄 · PDF</b>로 제출본 저장(차시마다 새 페이지)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prog" style="margin-top:12px">
+      <span class="txt">학습 체크리스트</span>
+      <span class="bar"><i id="progBar"></i></span>
+      <span class="txt" id="progTxt">0 / 0</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="note">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <span><b>개인정보 안내.</b> 이 과정의 결과물인 앱에는 관원 62명과 보호자 연락처 68건이 들어 있지만, <b>이 포트폴리오 페이지에는 이름·전화번호 등 실제 개인정보를 넣지 않았습니다.</b>
+        화면 예시는 ‘김○○’처럼 가린 이름으로 다시 그렸고, 실제 앱 시연은 본인 기기에서 직접 여는 방식으로 진행합니다. 발표 자료를 외부에 공유할 때도 앱 파일 자체를 함께 올리지 않도록 안내합니다.</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════ 1차시 ══════════════════════ -->
+<section class="panel" id="tab-lesson1" role="tabpanel" aria-labelledby="tabbtn-lesson1" data-panel="lesson1" hidden>
+
+  <div class="lhead">
+    <div class="lnum">1</div>
+    <div>
+      <div class="eyebrow">1차시 · 60분 · 8단계 ① 연결 → ② 경험 → ③ 개념화</div>
+      <h2>문제 발견과 앱 설계</h2>
+      <p>내가 겪은 번거로움에서 출발해, AI에게 무엇을 만들어 달라고 말해야 하는지 ‘명세서’로 정리하는 차시입니다.
+        만들기 전에 문제를 정확히 세우는 데 시간을 씁니다.</p>
+      <div class="chips"><span>경험 질문 Opener</span><span>포스트잇 분류</span><span>2인 교차 검토</span><span>산출물 · 명세서 1장</span></div>
+    </div>
+  </div>
+
+  <div class="stagefocus" aria-label="이 차시의 8단계 위치">
+    <span class="f">8단계</span>
+    <span class="s on"><b>①</b> 연결</span><span class="s on"><b>②</b> 경험</span><span class="s on"><b>③</b> 개념화</span>
+    <span class="s"><b>④</b> 연습</span><span class="s"><b>⑤</b> 성찰</span><span class="s"><b>⑥</b> 인출</span><span class="s"><b>⑦</b> 전이</span><span class="s"><b>⑧</b> 통합</span>
+  </div>
+
+  <div class="trio">
+    <div class="box">
+      <h3>학습목표</h3>
+      <ul>
+        <li>현장에서 겪은 출석·결석 확인·보호자 연락의 불편을 <b>구체적 장면</b>으로 말할 수 있다.</li>
+        <li>좋은 현장 앱의 3요소(원터치 입력 · 빠른 검색 · 기록과 연락의 연결)를 <b>자기 말로</b> 설명할 수 있다.</li>
+        <li>AI에게 개발을 맡기기 위한 <b>요구사항 명세서 1장</b>을 작성할 수 있다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>준비물</h3>
+      <ul>
+        <li>A4 명세서 양식(또는 노트)</li>
+        <li>포스트잇 2색, 필기구</li>
+        <li>빔 화면(완성 앱 3장면)</li>
+        <li>내 현장 관원 명단(엑셀, 선택)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>이 차시의 산출물</h3>
+      <ul>
+        <li>경험 질문 개인 메모</li>
+        <li>좋은 앱 3요소 정리</li>
+        <li><b>AI 요구사항 명세서 1장</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:20px">
+    <div class="sec-h"><h2>수업 흐름</h2><span class="hint">60분 · 강사 멘트와 주의점 포함</span></div>
+    <ol class="tl">
+      <li>
+        <div class="tt"><span class="min">7분</span><span class="b v">① 연결</span><span class="b">경험 질문 Opener · 워크북 p.42</span></div>
+        <h4>질문 하나로 시작하기 — “최근에 가장 번거로웠던 순간은?”</h4>
+        <p>오늘 주제와 직접 닿는 질문을 <b>한 개만</b> 던집니다. 30~60초 개인 메모 → 2~3인 1분 공유 → 전체에서 2~3사례만 듣고, 바로 학습목표와 연결합니다.</p>
+        <div class="say"><b>강사 멘트</b>“최근 한 달 안에 출석이나 결석 확인, 학부모님 연락 때문에 ‘아, 이거 정말 번거롭다’ 싶었던 순간을 하나 떠올려 보세요. 30초만 조용히 적어 보시고, 옆 사람에게 1분 안에 짧게 얘기해 주세요.”</div>
+        <div class="say"><b>연결 멘트</b>“지금 말씀하신 그 번거로움이 바로 오늘 우리가 HTML 파일 하나로 해결할 문제입니다.”</div>
+        <div class="cal tip"><b>디브리핑 포인트</b>나온 사례를 세 갈래로 묶어 칠판에 적습니다. ① 시간이 걸린다 ② 기록이 남지 않는다 ③ 연락이 따로 논다. 이 세 갈래가 뒤에 ‘좋은 앱 3요소’와 그대로 이어집니다.</div>
+        <div class="cal warn"><b>주의점</b>학부모와의 갈등이나 민감한 개인 경험을 공개하도록 강요하지 않습니다. “말하기 편한 범위에서”를 먼저 안내하고, 사실적인 경험을 담담히 공유하는 분위기를 만듭니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">13분</span><span class="b v">② 경험</span><span class="b">활동 · 포스트잇 분류</span></div>
+        <h4>종이 출석부와 기존 앱을 직접 겪어 보기</h4>
+        <p>① 종이 출석부에 결석 3명을 표시해 봅니다(1분). ② 시중 유료 앱 화면을 빔으로 함께 보며 기능을 찾아봅니다(4분).
+          ③ 두 방식에서 불편한 점을 포스트잇에 1인 2장씩 적습니다(4분). ④ 칠판 3칸(<b>입력 / 확인 / 연락</b>)에 붙이며 분류합니다(4분).</p>
+        <div class="say"><b>강사 멘트</b>“종이 출석부는 오늘 출석을 표시하는 데 3초면 됩니다. 그런데 한 달 뒤 ‘지난주 수요일 누가 빠졌지?’를 확인하는 데는 3분이 걸립니다. 앱은 반대예요. 처음 세팅은 오래 걸리지만, 그 뒤로는 3초입니다.”</div>
+        <div class="cal tip"><b>디브리핑 포인트</b>“좋은 앱은 기능이 많은 앱이 아니라, <b>선생님의 손이 덜 가는 앱</b>”이라는 문장으로 정리합니다. 포스트잇이 가장 많이 붙은 칸이 우리가 먼저 풀 문제입니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">25분</span><span class="b v">③ 개념화</span><span class="b">강의 10분 + 작성 15분</span></div>
+        <h4>좋은 현장 앱 3요소 → AI 요구사항 명세서</h4>
+        <p><b>강의(10분)</b> 좋은 현장 앱의 세 기준을 제시합니다.<br>
+          ① <b>손가락 하나</b> — 출석·지각·결석이 한 번의 터치로, 버튼은 엄지로 닿는 크기<br>
+          ② <b>찾기 3초</b> — 이름 일부나 초성(‘ㄱㅅㅇ’)만으로도 바로 찾기<br>
+          ③ <b>기록이 일이 되지 않게</b> — 집계는 자동으로, 학부모 연락은 그 자리에서</p>
+        <p><b>작성(15분)</b> 명세서 4칸을 채웁니다. ① 쓰는 사람과 상황 ② 꼭 있어야 할 기능 5개 ③ 있으면 좋은 기능 3개 ④ 절대 안 될 것(개인정보 노출, 실수로 전체 삭제 등).</p>
+        <div class="say"><b>강사 멘트</b>“AI는 착하지만 눈이 없습니다. ‘예쁘게 만들어 줘’라고 하면 예쁘게 만들지만, 우리 현장에 맞는지는 모릅니다. 그래서 오늘 쓰는 이 한 장이 내일 만들 앱의 설계도입니다.”</div>
+        <div class="cal tip"><b>디브리핑 포인트</b>명세서는 ‘기능 목록’이 아니라 ‘판단 기준’입니다. 4번 칸(절대 안 될 것)을 비워 둔 사람에게 “그럼 실수로 전부 지워지면 어떻게 할까요?”를 물어 스스로 채우게 합니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b v">③ 개념화 심화</span><span class="b">참여 · 2인 교차 검토</span></div>
+        <h4>“내 명세서로 AI가 화면을 그릴 수 있을까?”</h4>
+        <p>2인 1조로 명세서를 바꿔 읽고, 상대가 이해하지 못한 문장에 표시합니다. 2~3명이 전체에 1분씩 발표하고, 강사는 그 자리에서 문장을 ‘AI가 알아듣는 말’로 다듬어 줍니다.</p>
+        <div class="say"><b>강사 멘트</b>“좋은 요청은 형용사가 아니라 숫자와 순서로 되어 있습니다. ‘크게’ 대신 ‘엄지로 닿는 51px 높이’, ‘빠르게’ 대신 ‘이름 세 글자와 초성으로 즉시’라고 적어 보세요.”</div>
+        <div class="cal warn"><b>주의점</b>완성도 평가로 흐르지 않게 합니다. 이 단계의 합격 기준은 “다른 사람이 읽고 화면을 그릴 수 있는가” 하나입니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">5분</span><span class="b">정리</span><span class="b">성찰 씨앗 · 다음 차시 예고</span></div>
+        <h4>한 줄 성찰과 준비물 안내</h4>
+        <p>“오늘 발견한 우리 현장의 진짜 문제는 ( )이다.” / “내일 만들 첫 화면은 ( )이다.”를 한 줄씩 적고 마칩니다. 다음 차시 준비물(관원 명단 엑셀, 크롬이 설치된 휴대폰, 노트북)을 안내합니다.</p>
+        <div class="say"><b>강사 멘트</b>“다음 시간에는 오늘 쓴 이 종이를 옆에 두고, AI에게 한 단계씩 부탁해서 진짜로 움직이는 화면을 만듭니다. 명단만 가져오시면 됩니다.”</div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>퍼실리테이션 기법 상세</h2><span class="hint">01. 경험 질문 Opener · 8단계 위치: 연결</span></div>
+    <div class="facil">
+      <div class="fh"><h3>01. 경험 질문 Opener</h3><span class="b v">연결</span><span class="b">3~7분</span><span class="b">개인 → 짝 → 전체</span></div>
+      <dl>
+        <dt>목적</dt>
+        <dd>학습자의 실제 경험을 주제와 연결하고, 처음부터 말할 수 있는 분위기를 만든다. 민감한 개인 경험을 공개하도록 강요하지 않는다.</dd>
+        <dt>준비물</dt>
+        <dd>질문 1개 (필요 시 포스트잇)</dd>
+        <dt>진행 절차</dt>
+        <dd>
+          <ol>
+            <li>오늘 주제와 직접 관련된 경험 질문을 <b>1개</b> 제시한다.</li>
+            <li><b>30~60초</b> 개인 생각 또는 메모 시간을 준다.</li>
+            <li><b>2인 또는 3인</b>에게 경험을 짧게 공유하게 한다.</li>
+            <li><b>2~3개의 사례만</b> 전체에서 듣는다.</li>
+            <li>나온 경험을 <b>오늘 학습목표와 연결</b>한다.</li>
+          </ol>
+        </dd>
+        <dt>핵심 질문</dt>
+        <dd>“그 경험에서 가장 어려웠던 지점은?” · “오늘 배울 내용이 그 문제와 어떻게 연결되나요?”</dd>
+        <dt>주의점</dt>
+        <dd>사례를 많이 받으려다 시간이 늘어나지 않게 2~3개에서 끊는다. 감정적 사연은 짧게 받아 주고, 문제의 구조(시간·기록·연락)로 초점을 옮긴다.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="ckbox" data-ckgroup="1">
+      <div class="ckhead"><h3>1차시 체크리스트</h3><span class="cnt" data-for="1">0 / 5</span></div>
+      <div class="ck">
+        <label><input type="checkbox" data-ck="l1-1"><span>경험 질문에 대한 개인 메모를 1줄 이상 적었다.</span></label>
+        <label><input type="checkbox" data-ck="l1-2"><span>짝에게 내 경험을 1분 안에 말했다.</span></label>
+        <label><input type="checkbox" data-ck="l1-3"><span>종이 출석부와 기존 앱의 불편을 각각 1가지 이상 찾았다.</span></label>
+        <label><input type="checkbox" data-ck="l1-4"><span>좋은 현장 앱 3요소를 내 말로 설명할 수 있다.</span></label>
+        <label><input type="checkbox" data-ck="l1-5"><span>요구사항 명세서 4칸을 모두 채웠다.</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>성찰 질문</h2><span class="hint">다음 차시 전에 스스로에게</span></div>
+    <div class="grid2">
+      <div class="box"><h3>돌아보기</h3><ul>
+        <li>내가 적은 ‘꼭 있어야 할 기능 5개’ 중 <b>정말 매일 쓰는 것</b>은 몇 개인가?</li>
+        <li>4번 칸(절대 안 될 것)에 개인정보 관련 항목을 넣었는가?</li>
+        <li>이 앱을 쓰는 사람은 나 혼자인가, 다른 선생님도 쓰는가?</li>
+      </ul></div>
+      <div class="box"><h3>다음 차시 준비</h3><ul>
+        <li>관원 명단(이름·생년월일) 엑셀 파일</li>
+        <li>크롬이 설치된 노트북과 휴대폰</li>
+        <li>오늘 작성한 명세서(출력 또는 화면 캡처)</li>
+      </ul></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════ 2차시 ══════════════════════ -->
+<section class="panel" id="tab-lesson2" role="tabpanel" aria-labelledby="tabbtn-lesson2" data-panel="lesson2" hidden>
+
+  <div class="lhead">
+    <div class="lnum">2</div>
+    <div>
+      <div class="eyebrow">2차시 · 90분 · 8단계 ③ 개념화 → ④ 연습</div>
+      <h2>HTML 웹앱 기본 구현</h2>
+      <p>1차시 명세서를 들고 실제로 만듭니다. 서버도, 앱스토어도 없이 <b>파일 하나</b>로 화면과 기록이 함께 움직이는 구조를 이해하고,
+        다섯 단계로 나누어 손으로 완성합니다.</p>
+      <div class="chips"><span>단일 HTML 구조</span><span>3단 프롬프트</span><span>5단계 구현</span><span>산출물 · 앱 v1</span></div>
+    </div>
+  </div>
+
+  <div class="stagefocus" aria-label="이 차시의 8단계 위치">
+    <span class="f">8단계</span>
+    <span class="s side"><b>①</b> 연결</span><span class="s side"><b>②</b> 경험</span><span class="s on"><b>③</b> 개념화</span>
+    <span class="s on"><b>④</b> 연습</span><span class="s"><b>⑤</b> 성찰</span><span class="s"><b>⑥</b> 인출</span><span class="s"><b>⑦</b> 전이</span><span class="s"><b>⑧</b> 통합</span>
+  </div>
+
+  <div class="trio">
+    <div class="box">
+      <h3>학습목표</h3>
+      <ul>
+        <li>단일 HTML 파일이 <b>화면·기록·동작</b>을 어떻게 한 파일에 담는지 설명할 수 있다.</li>
+        <li>AI에게 단계별로 요청해 관원 명단·초성 검색·원터치 출석·사유 메모·일괄 출석을 구현할 수 있다.</li>
+        <li>짝의 휴대폰에서 내 앱을 열어 <b>사용성 문제 1가지</b>를 찾아 고칠 수 있다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>준비물</h3>
+      <ul>
+        <li>노트북(1인 1대), AI 채팅 도구</li>
+        <li>1차시 명세서, 관원 명단 엑셀</li>
+        <li>크롬 설치 휴대폰(짝과 1대씩)</li>
+        <li>파일 전송 수단(메일·메신저)</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>이 차시의 산출물</h3>
+      <ul>
+        <li><b>출석체크 앱 v1</b> (HTML 1개)</li>
+        <li>사용성 점검 기록 1장</li>
+        <li>다음 차시에 붙일 기능 목록</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:20px">
+    <div class="sec-h"><h2>수업 흐름</h2><span class="hint">90분 · 만들기 40분이 중심</span></div>
+    <ol class="tl">
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b v">③ 개념화 · 연결</span><span class="b">완성 화면 먼저 보기</span></div>
+        <h4>오늘 도착할 화면을 먼저 본다</h4>
+        <p>완성 앱의 세 장면(출석부 / 결석 사유 시트 / 월간 현황)을 빔으로 먼저 보여 줍니다. “오늘 수업이 끝나면 여러분 화면이 이렇게 됩니다”로 목표를 눈에 박아 둡니다.
+          이어 1차시 명세서를 펼쳐, 오늘 만들 기능을 명세서에서 형광펜으로 표시합니다.</p>
+        <div class="say"><b>강사 멘트</b>“오늘 만드는 건 예쁜 앱이 아니라 <b>내일 아침에 바로 쓸 수 있는 화면</b>입니다. 명세서에 형광펜 칠한 것만 만들고, 나머지는 3차시에 붙입니다.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">15분</span><span class="b v">③ 개념화</span><span class="b">강의 · 판서</span></div>
+        <h4>단일 HTML의 세 칸과 ‘브라우저 서랍’</h4>
+        <p>HTML 파일은 세 칸으로 이루어집니다. <b>&lt;head&gt;</b>는 설정(제목·화면 크기), <b>&lt;body&gt;</b>는 눈에 보이는 화면(버튼·목록), <b>&lt;script&gt;</b>는 기억과 동작(저장·계산)입니다.
+          기록은 <b>localStorage</b>라는 브라우저 안의 서랍에 저장되므로 서버가 필요 없습니다. 대신 서랍은 그 브라우저·그 기기에만 있으므로 <b>백업</b>이 필요합니다.</p>
+        <p>AI 요청은 세 덩어리로 나눕니다. ① <b>역할·맥락</b>(“너는 학원 출석 앱을 만드는 개발자다. 사용자는 50대 관장님이다”) ② <b>화면 구조</b>(“상단에 날짜, 그 아래 검색창, 관원 카드마다 버튼 3개”) ③ <b>동작 규칙</b>(“출석을 다시 누르면 미체크로 풀린다”).</p>
+        <div class="say"><b>강사 멘트</b>“한 번에 다 시키면 한 번에 다 틀립니다. <b>한 번에 한 칸</b>씩, 화면을 확인하고 다음으로 갑니다. 이게 코딩을 몰라도 되는 이유이자, 몰라서 생기는 사고를 막는 방법입니다.”</div>
+        <div class="cal tip"><b>비교 예시</b>✗ “출석체크 앱 만들어 줘” → ◎ “관원 30명 명단을 넣고, 이름과 초성으로 검색되고, 카드마다 출석·지각·결석 버튼이 있으며, 다시 누르면 풀리는 모바일 화면을 단일 HTML로 만들어 줘. 버튼 높이는 48px 이상.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">40분</span><span class="b bl">④ 연습 · 만들어보기</span><span class="b">5단계 미션</span></div>
+        <h4>다섯 단계로 구현하기</h4>
+        <p>① <b>명단 넣기</b> — 엑셀의 이름·생년월일을 배열로 변환해 넣기 (6분)<br>
+          ② <b>찾기</b> — 이름 일부와 초성(‘ㄱㅅㅇ’, ‘김ㅅ’)으로 즉시 걸러지는 검색 (8분)<br>
+          ③ <b>원터치 출석</b> — 출석·지각·결석 버튼, 선택 상태 색 구분, 다시 누르면 해제 (8분)<br>
+          ④ <b>사유 메모</b> — 지각·결석을 누르면 시트가 열리고, 빠른 사유 칩 5개 + 직접 입력 (10분)<br>
+          ⑤ <b>집계와 백업</b> — 일괄 출석, 월간 현황, CSV 내보내기, JSON 백업 (8분)</p>
+        <div class="say"><b>강사 멘트</b>“지금부터 5단계입니다. 한 단계가 끝나면 반드시 <b>브라우저를 새로고침</b>해서 화면을 확인하세요. 안 되면 다음으로 가지 말고, 무엇이 안 되는지 한 문장으로 적어서 AI에게 그대로 보여 주세요.”</div>
+        <div class="cal tip"><b>진행 팁</b>막힌 사람에게 답을 주지 말고 “AI에게 뭐라고 물었어요?”를 먼저 묻습니다. 질문을 고치는 것이 곧 실력입니다. 먼저 끝난 사람은 옆 사람의 화면을 1분 봐 주는 ‘짝 도움’ 역할을 맡깁니다.</div>
+        <div class="cal warn"><b>주의점</b>명단에는 아이들의 이름과 생년월일이 들어 있습니다. 개인 노트북에서만 작업하고, 완성 파일을 단체 채팅방에 올리지 않도록 미리 안내합니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">15분</span><span class="b bl">④ 연습 · 해보기·적용</span><span class="b">짝 크로스 체험</span></div>
+        <h4>짝의 휴대폰에서 내 앱 열어 보기</h4>
+        <p>서로 파일을 보내 크롬으로 엽니다. 세 가지만 점검합니다. ① 버튼이 <b>엄지로 닿는가</b> ② 이름과 상태가 <b>한눈에 읽히는가</b> ③ 실수로 눌렀을 때 <b>되돌릴 수 있는가</b>.
+          발견한 1가지를 그 자리에서 AI에게 요청해 고치고, 고치기 전·후 화면을 캡처해 둡니다.</p>
+        <div class="say"><b>강사 멘트</b>“내 눈에는 다 보이는데 남의 손에서는 안 눌립니다. 오늘 이 15분이 3차시의 ‘성찰’을 미리 당겨 오는 시간입니다.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b">정리 · 인출 준비</span><span class="b">체크리스트</span></div>
+        <h4>오늘 만든 것 확인, 내일 붙일 것 예고</h4>
+        <p>체크리스트로 다섯 기능의 작동 여부를 스스로 확인합니다. 다음 차시에 붙일 기능(보호자 연락처, 상태별 문자, 주간 공지)을 칠판에 적고, 보호자 연락처 자료를 <b>동의받은 범위에서</b> 준비해 오도록 안내합니다.</p>
+        <div class="say"><b>강사 멘트</b>“오늘 만든 앱은 아직 ‘나만 쓰는 앱’입니다. 다음 시간에는 학부모님께 문자가 가도록 연결합니다. 그때 개인정보를 어떻게 다룰지도 함께 생각합니다.”</div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="ckbox" data-ckgroup="2">
+      <div class="ckhead"><h3>2차시 체크리스트</h3><span class="cnt" data-for="2">0 / 6</span></div>
+      <div class="ck">
+        <label><input type="checkbox" data-ck="l2-1"><span>단일 HTML의 세 칸(head·body·script)을 설명할 수 있다.</span></label>
+        <label><input type="checkbox" data-ck="l2-2"><span>관원 명단이 앱에 들어가 카드로 보인다.</span></label>
+        <label><input type="checkbox" data-ck="l2-3"><span>이름 일부와 초성으로 검색이 된다.</span></label>
+        <label><input type="checkbox" data-ck="l2-4"><span>출석·지각·결석 버튼이 눌리고, 다시 누르면 풀린다.</span></label>
+        <label><input type="checkbox" data-ck="l2-5"><span>지각·결석을 누르면 사유 시트가 열리고 저장된다.</span></label>
+        <label><input type="checkbox" data-ck="l2-6"><span>새로고침해도 기록이 남아 있고, 짝의 휴대폰에서도 열린다.</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>막혔을 때 — 질문을 고치는 법</h2><span class="hint">강사가 가장 자주 하는 개입</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead><tr><th>증상</th><th>학습자가 하는 말</th><th>이렇게 바꿔 묻기</th></tr></thead>
+        <tbody>
+          <tr><td class="k">버튼이 안 눌림</td><td>“안 돼요.”</td><td>“출석 버튼을 눌러도 색이 안 바뀝니다. 버튼 클릭에 연결된 코드를 보여 주고, 상태를 바꾸는 부분이 있는지 확인해 줘.”</td></tr>
+          <tr><td class="k">새로고침하면 사라짐</td><td>“저장이 안 돼요.”</td><td>“새로고침하면 체크가 사라집니다. localStorage에 저장하고 불러오는 코드가 있는지 확인해서, 없으면 추가해 줘.”</td></tr>
+          <tr><td class="k">화면이 넘침</td><td>“휴대폰에서 깨져요.”</td><td>“390px 폭에서 카드가 화면 밖으로 나갑니다. 가로 스크롤이 생기지 않게 CSS를 고쳐 줘.”</td></tr>
+          <tr><td class="k">검색이 안 됨</td><td>“초성이 안 돼요.”</td><td>“‘ㄱㅅㅇ’을 입력하면 ‘김시안’이 나와야 합니다. 한글을 초성으로 바꿔 비교하는 함수를 추가해 줘.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="note">
+      <span class="ic" aria-hidden="true">💡</span>
+      <span><b>수업 운영 팁.</b> 40분 구현은 반드시 <b>타이머</b>로 단계별 시간을 공지합니다. “다음 8분은 검색입니다”처럼 목표를 먼저 말하면, 완벽을 기하다 진도를 놓치는 일이 줄어듭니다.
+        완성하지 못한 사람이 생기면 3차시 시작 전 10분을 ‘따라잡기’로 열어 두고, 그동안 먼저 끝난 사람은 3차시 기능을 미리 살펴보게 합니다.</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════ 3차시 ══════════════════════ -->
+<section class="panel" id="tab-lesson3" role="tabpanel" aria-labelledby="tabbtn-lesson3" data-panel="lesson3" hidden>
+
+  <div class="lhead">
+    <div class="lnum">3</div>
+    <div>
+      <div class="eyebrow">3차시 · 90분 · 8단계 ④ 연습 → ⑤ 성찰 → ⑥ 인출</div>
+      <h2>현장 기능 고도화와 성찰</h2>
+      <p>앱을 ‘내 앱’에서 ‘학부모와 통하는 앱’으로 넓힙니다. 전화·문자를 붙이고, 내 번호로 실제로 보내 본 뒤
+        <b>자동 발송이 아니라 확인 후 전송</b>을 고르는 이유를 스스로 설명하게 됩니다.</p>
+      <div class="chips"><span>보호자 연락처</span><span>상태별 문자 문구</span><span>주간 공지 커스텀</span><span>실사용 테스트</span></div>
+    </div>
+  </div>
+
+  <div class="stagefocus" aria-label="이 차시의 8단계 위치">
+    <span class="f">8단계</span>
+    <span class="s side"><b>①</b> 연결</span><span class="s side"><b>②</b> 경험</span><span class="s side"><b>③</b> 개념화</span>
+    <span class="s on"><b>④</b> 연습</span><span class="s on"><b>⑤</b> 성찰</span><span class="s on"><b>⑥</b> 인출</span><span class="s"><b>⑦</b> 전이</span><span class="s"><b>⑧</b> 통합</span>
+  </div>
+
+  <div class="trio">
+    <div class="box">
+      <h3>학습목표</h3>
+      <ul>
+        <li>보호자 연락처를 연결해 앱에서 <b>전화·문자를 바로 열 수 있게</b> 만들 수 있다.</li>
+        <li>상태(출석·지각·결석)와 사유에 맞는 <b>안내 문구를 템플릿으로</b> 관리할 수 있다.</li>
+        <li>실사용 결과를 근거로 <b>‘확인 후 전송’</b>을 선택하고 그 이유를 설명할 수 있다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>준비물</h3>
+      <ul>
+        <li>2차시 앱, 본인 휴대폰</li>
+        <li>보호자 연락처(동의받은 자료)</li>
+        <li>문자 템플릿 예시 3종</li>
+        <li>실사용 테스트 기록지</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>이 차시의 산출물</h3>
+      <ul>
+        <li><b>현장형 앱 v2</b></li>
+        <li>실사용 테스트 기록지</li>
+        <li>핵심 3원리 인출 카드</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:20px">
+    <div class="sec-h"><h2>수업 흐름</h2><span class="hint">90분 · 테스트와 성찰 20분이 핵심</span></div>
+    <ol class="tl">
+      <li>
+        <div class="tt"><span class="min">5분</span><span class="b v">① 연결</span><span class="b">어제 만든 앱 1분 사용</span></div>
+        <h4>말없이 1분 써 보고, 한 사람씩 한 마디</h4>
+        <p>지난 차시 앱을 열어 실제로 출석을 체크해 봅니다. “실제로 쓰니 어디서 손이 멈추는가?”를 한 사람씩 한 문장으로 말합니다.</p>
+        <div class="say"><b>강사 멘트</b>“어제 만든 화면을 1분만 써 보세요. 잘 만든 사람도, 어제 못 끝낸 사람도 지금부터는 같은 출발선입니다.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b v">③ 개념화</span><span class="b v">A/B 사전예측 질문</span></div>
+        <h4>전화·문자는 앱이 보내는 것이 아니다</h4>
+        <p>먼저 A/B로 예측합니다. “앱이 학부모님께 문자를 <b>자동으로 보낼 수 있을까?</b> A 된다 / B 직접 확인 후 보낸다.” 손을 들어 본 뒤 정답을 확인합니다.
+          정답은 <b>B</b>입니다. HTML 앱은 <b>tel:</b>·<b>sms:</b> 링크로 휴대폰의 전화·문자 앱을 <b>불러 주는</b> 역할만 합니다. 그래서 ‘보내기 전에 내가 한 번 보는’ 구조가 기본값입니다.</p>
+        <p>이어 <b>개인정보 최소 수집</b> 원칙을 정합니다. 이름·반·보호자 번호만, 동의받은 범위에서, 기기 밖으로 내보내지 않기, 백업 파일도 개인정보로 취급하기.</p>
+        <div class="say"><b>강사 멘트</b>“자동으로 보내는 앱은 돈과 서버가 필요하고, 한 번 잘못 보내면 되돌릴 수 없습니다. 우리는 <b>실수하지 않는 구조</b>를 먼저 만듭니다.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">30분</span><span class="b bl">④ 연습 · 적용</span><span class="b">연락처와 상태별 문자</span></div>
+        <h4>📞 연락 → 💬 문자까지 한 번에</h4>
+        <p>① 관원 카드에 보호자 번호를 넣습니다(모·부·할머니처럼 <b>라벨</b>을 붙임). ② 카드의 <b>📞 연락</b>을 누르면 번호 선택 → <b>📞 전화</b>／<b>💬 문자</b>가 나타납니다.
+          ③ 출석·지각·결석 상태에 따라 보낼 문구가 자동으로 채워집니다. ④ 시트에서 <b>미리보기</b>를 확인한 뒤 문자 앱을 엽니다.</p>
+        <p class="small" style="margin-top:8px"><b>기본 문구 3종</b><br>
+          · 출석 — [해동검도] {이름} 관원 오늘 출석했습니다.<br>
+          · 지각 — [해동검도] {이름} 관원이 지각했습니다. ({사유})<br>
+          · 결석 — [해동검도] {이름} 관원이 결석했습니다. ({사유})</p>
+        <div class="cal tip"><b>이렇게 다듬게 하기</b>“오늘” 대신 “11월 30일 (월)”처럼 날짜가 들어가게 하고, 기관 이름은 자기 기관으로 바꾸게 합니다. {이름}·{날짜}·{사유}가 자동으로 바뀌는 구조를 직접 확인시킵니다.</div>
+        <div class="cal warn"><b>주의점</b>연락처는 반드시 <b>동의받은 자료</b>만 사용합니다. 수업 중 화면을 빔에 띄울 때는 번호가 보이지 않게 가리고, 예시는 가짜 번호(010-0000-0000)로 시연합니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">15분</span><span class="b bl">④ 연습 · 적용</span><span class="b">✏️ 주간 문구 커스텀</span></div>
+        <h4>매주 바뀌는 공지를 앱 안에서</h4>
+        <p>상단 <b>✏️ 문구</b> 버튼으로 이번 주 출석 문구와 추가 공지를 고칩니다. 예: “이번 주 금요일은 승단심사 준비로 7시에 마칩니다.”
+          저장하면 그 주의 모든 출석 문자에 공지가 함께 붙습니다. 매주 월요일 1분, 이 습관이 문자를 ‘복사·붙여넣기’에서 해방시킵니다.</p>
+        <div class="say"><b>강사 멘트</b>“문구를 매번 새로 쓰는 게 제일 오래 걸립니다. 한 번 만들어 두고 매주 한 줄만 고치면, 학부모님께는 매번 다른 안내가 갑니다.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">20분</span><span class="b v">⑤ 성찰</span><span class="b">본인 번호 실사용 테스트</span></div>
+        <h4>내 번호로 직접 보내 보고, 판단의 근거를 남기기</h4>
+        <p>내 번호를 보호자 칸에 넣고, 출석 → 문자 열기 → 실제 도착까지 해 봅니다. 기록지 4칸을 채웁니다. <b>① 예상 ② 실제 ③ 놀란 점 ④ 바꿀 점.</b></p>
+        <p>이어 4분 토의: “자동 발송과 확인 후 전송, 우리 현장에는 어느 쪽인가?” 기준은 <b>속도</b>가 아니라 <b>사고가 나지 않는 구조</b>입니다.
+          잘못 보낸 문자는 회수할 수 없고, 학부모와의 신뢰는 한 번에 무너집니다.</p>
+        <div class="say"><b>강사 멘트</b>“빠른 것보다 정확한 게 오래 갑니다. 확인 버튼 한 번이 3초를 쓰지만, 잘못된 문자 한 통은 3개월을 씁니다.”</div>
+        <div class="cal tip"><b>디브리핑 포인트</b>성찰은 반성문이 아닙니다. “예상과 달랐던 지점”을 찾게 하면, 다음 차시의 개선 1가지가 자연스럽게 나옵니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b v">⑥ 인출</span><span class="b">자료 없이 3원리</span></div>
+        <h4>화면을 덮고 짝에게 설명하기</h4>
+        <p>앱 화면을 모두 닫고, 오늘 앱을 지탱하는 <b>핵심 3원리</b>를 짝에게 1분씩 말로 설명합니다.
+          ① 기록은 <b>브라우저 서랍(localStorage)</b>에 저장된다 — 서버가 없으니 백업이 유일한 안전장치 ② 전화·문자는 <b>tel:·sms: 링크</b>로 휴대폰 앱을 부른다 ③ 집계와 문구는 <b>규칙(템플릿)</b>으로 자동화한다.</p>
+        <div class="cal tip"><b>인출은 ‘읽기’가 아니라 ‘꺼내기’</b>입니다. 교재를 보며 설명하면 인출이 아닙니다. 순서를 바꿔 묻고(“백업을 안 하면 무슨 일이 생기나?”), 짝이 채점합니다.</div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>연습문제</h2><span class="hint">정답을 눌러 확인 · 자료 없이 풀기</span></div>
+    <div class="qwrap">
+      <details class="q">
+        <summary>앱에서 문자를 보냈는데 ‘보낸 편지함’에 남지 않습니다. 왜 그럴까요?</summary>
+        <div class="ans"><b>정답</b> 앱이 문자를 직접 보낸 것이 아니라, <b>sms: 링크</b>로 휴대폰의 문자 앱을 열어 준 것이기 때문입니다. 실제 발송과 발송 기록은 휴대폰 문자 앱이 담당합니다. 그래서 앱에는 ‘누구에게 어떤 문구를 보낼지’만 남고, 보낸 이력은 문자 앱에서 확인해야 합니다.</div>
+      </details>
+      <details class="q">
+        <summary>출석 기록이 갑자기 사라졌습니다. 가장 먼저 확인할 두 가지는?</summary>
+        <div class="ans"><b>정답</b> ① <b>다른 브라우저·다른 기기</b>로 열지 않았는지(localStorage는 브라우저·기기에 따로 저장) ② <b>시크릿 모드</b>나 파일 미리보기로 열지 않았는지. 예방은 <b>JSON 백업</b>입니다. 백업 파일이 있으면 복원으로 되살릴 수 있습니다.</div>
+      </details>
+      <details class="q">
+        <summary>학부모님께 보낼 문자에서 ‘자동 발송’보다 ‘확인 후 전송’을 권하는 이유를 두 가지로 설명해 보세요.</summary>
+        <div class="ans"><b>정답</b> ① <b>되돌릴 수 없기 때문</b> — 잘못된 이름·사유로 나간 문자는 회수할 수 없고 신뢰에 직접 영향을 줍니다. ② <b>상황 판단이 필요하기 때문</b> — 같은 결석이라도 사유에 따라 표현을 다듬어야 하고, 민감한 사안은 문자보다 전화가 맞습니다.</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="ckbox" data-ckgroup="3">
+      <div class="ckhead"><h3>3차시 체크리스트</h3><span class="cnt" data-for="3">0 / 5</span></div>
+      <div class="ck">
+        <label><input type="checkbox" data-ck="l3-1"><span>보호자 번호가 라벨(모·부 등)과 함께 카드에 보인다.</span></label>
+        <label><input type="checkbox" data-ck="l3-2"><span>📞 연락 → 💬 문자로 문자 앱이 문구와 함께 열린다.</span></label>
+        <label><input type="checkbox" data-ck="l3-3"><span>출석·지각·결석 문구가 상태와 사유에 맞게 바뀐다.</span></label>
+        <label><input type="checkbox" data-ck="l3-4"><span>본인 번호로 실제 테스트하고 기록지 4칸을 채웠다.</span></label>
+        <label><input type="checkbox" data-ck="l3-5"><span>핵심 3원리를 자료 없이 짝에게 설명했다.</span></label>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════ 4차시 ══════════════════════ -->
+<section class="panel" id="tab-lesson4" role="tabpanel" aria-labelledby="tabbtn-lesson4" data-panel="lesson4" hidden>
+
+  <div class="lhead">
+    <div class="lnum">4</div>
+    <div>
+      <div class="eyebrow">4차시 · 90분 · 8단계 ⑥ 인출 → ⑦ 전이 → ⑧ 통합</div>
+      <h2>현장 적용과 포트폴리오 발표</h2>
+      <p>앱을 내 기기에 ‘설치’하고, 실제 수업 루틴으로 굳힌 뒤, 만든 사람으로서 5분 동안 시연합니다.
+        마지막에는 동료의 피드백을 받아 <b>다음 개선 1가지</b>를 정하며 과정을 닫습니다.</p>
+      <div class="chips"><span>홈 화면 추가</span><span>운영 루틴 확정</span><span>5분 시연</span><span>Keep·Add·Next</span></div>
+    </div>
+  </div>
+
+  <div class="stagefocus" aria-label="이 차시의 8단계 위치">
+    <span class="f">8단계</span>
+    <span class="s side"><b>①</b> 연결</span><span class="s side"><b>②</b> 경험</span><span class="s side"><b>③</b> 개념화</span>
+    <span class="s side"><b>④</b> 연습</span><span class="s side"><b>⑤</b> 성찰</span>
+    <span class="s on"><b>⑥</b> 인출</span><span class="s on"><b>⑦</b> 전이</span><span class="s on"><b>⑧</b> 통합</span>
+  </div>
+
+  <div class="trio">
+    <div class="box">
+      <h3>학습목표</h3>
+      <ul>
+        <li>완성한 앱을 내 기기에 <b>홈 화면 아이콘</b>으로 설치하고, 운영 루틴을 문서로 확정할 수 있다.</li>
+        <li><b>문제 → 구현 → 현장 변화</b> 구조로 5분간 시연 발표할 수 있다.</li>
+        <li>동료 피드백을 받아 <b>다음 개선 1가지</b>를 정할 수 있다.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>준비물</h3>
+      <ul>
+        <li>완성 앱 v2, 개인 휴대폰(크롬)</li>
+        <li>발표 타이머, 빔·모니터</li>
+        <li>피드백 카드(Keep·Add·Next)</li>
+        <li>운영 루틴 양식 1장</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>이 차시의 산출물</h3>
+      <ul>
+        <li><b>현장 운영 루틴 1장</b></li>
+        <li>5분 시연 발표</li>
+        <li>다음 개선 1가지</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:20px">
+    <div class="sec-h"><h2>수업 흐름</h2><span class="hint">90분 · 발표 35분</span></div>
+    <ol class="tl">
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b v">⑥ 인출</span><span class="b">3문항 미니 퀴즈</span></div>
+        <h4>지난 차시를 기억에서 꺼내기</h4>
+        <p>세 문항을 손들기나 쪽지로 답합니다. ① 기록은 어디에 저장되나? ② 문자는 실제로 누가 보내나? ③ 백업을 하지 않으면 무엇을 잃나?
+          정답을 바로 알려 주지 않고, 2명에게 설명하게 한 뒤 정리합니다. 오답이 많은 항목만 2분간 보충합니다.</p>
+        <div class="say"><b>강사 멘트</b>“오늘은 외우는 시험이 아니라, 내일 누가 물어봐도 설명할 수 있는지 확인하는 시간입니다.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">25분</span><span class="b v">⑦ 전이 · 현장적용</span><span class="b">설치와 운영 루틴</span></div>
+        <h4>크롬 홈 화면에 추가하고, 언제 쓸지 정하기</h4>
+        <p><b>설치(10분)</b> 휴대폰 크롬에서 앱 파일을 연 뒤 오른쪽 위 <b>⋮ → 홈 화면에 추가</b>를 누릅니다. 바탕화면 아이콘으로 실행되는지, <b>비행기 모드</b>에서도 열리는지 확인합니다.
+          이어 <b>관리 → JSON 백업</b>을 눌러 백업 파일이 ‘다운로드’ 폴더에 저장되는지 봅니다.</p>
+        <p><b>루틴 확정(15분)</b> 표를 채웁니다.<br>
+          · 수업 시작 <b>3분</b> — 일괄 출석 → 결석·지각만 수정 → 사유 입력<br>
+          · 수업 직후 <b>1분</b> — 필요한 보호자에게만 문자<br>
+          · 금요일 <b>5분</b> — 다음 주 문구·공지 수정<br>
+          · 월말 <b>10분</b> — CSV 저장, JSON 백업, 출석률 확인</p>
+        <div class="cal tip"><b>전이를 확인하는 질문</b>“이 앱을 안 쓰는 날이 있나요?” 답이 ‘없다’면 루틴이 자리 잡은 것입니다. ‘가끔 종이로 돌아간다’면 그 이유(배터리·와이파이·손이 느림)를 적어 개선 목록에 넣습니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">35분</span><span class="b v">⑧ 통합</span><span class="b">5분 시연 발표</span></div>
+        <h4>문제 → 시연 → 현장 변화 → 다음 확장</h4>
+        <p>1인 5분, 네 단으로 발표합니다. ① <b>내 현장의 문제</b>(1분) ② <b>만든 앱 시연</b>(2분) ③ <b>현장의 변화와 성찰</b>(1분) ④ <b>다음 확장</b>(1분).
+          청중은 발표마다 피드백 카드 1장을 씁니다. 시간은 오른쪽 아래 타이머로 재고, 4분에 한 번 종을 알립니다.</p>
+        <div class="say"><b>강사 멘트</b>“기능을 자랑하지 마세요. <b>무엇이 편해졌는지</b>를 보여 주세요. ‘출석 체크가 7분에서 2분이 됐습니다’가 가장 강한 발표입니다.”</div>
+        <div class="cal warn"><b>주의점</b>시연은 반드시 <b>내 기기</b>에서 실제로 조작합니다. 화면 캡처만 넘기면 ‘작동한다’는 증명이 되지 않습니다. 발표 중 관원 이름·번호가 노출되지 않도록 예시 데이터로 전환해 두게 합니다.</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b v">⑧ 통합</span><span class="b">동료 피드백</span></div>
+        <h4>Keep · Add · Next</h4>
+        <p>세 칸으로 피드백을 주고받습니다. <b>Keep</b> — 좋았던 것(그대로 두기) / <b>Add</b> — 더하면 좋을 것(기능·문구·운영) / <b>Next</b> — 내가 내 현장에 가져갈 것.
+          각자 <b>다음 개선 1가지</b>를 골라 적고 과정을 마칩니다.</p>
+        <div class="say"><b>마무리 멘트</b>“배움은 경험에서 시작되고, 행동으로 완성됩니다. 오늘 가져가실 것은 앱 하나가 아니라, <b>내 일을 내가 도구로 바꾸는 방법</b>입니다.”</div>
+      </li>
+      <li>
+        <div class="tt"><span class="min">10분</span><span class="b">정리 · 제출</span><span class="b">포트폴리오</span></div>
+        <h4>무엇을 제출하는가</h4>
+        <p>① 이 HTML 포트폴리오 페이지(파일 또는 링크) ② 완성 앱 HTML ③ 1차시 명세서 ④ 3차시 테스트 기록지 ⑤ 4차시 운영 루틴 1장.
+          앱 파일에는 개인정보가 들어 있으므로 <b>제출처와 보관 기간을 확인</b>하고, 공유 범위를 넘겨 올리지 않도록 안내합니다.</p>
+      </li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>현장 운영 루틴 (작성 예시)</h2><span class="hint">그대로 출력해 손으로 채우세요</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead><tr><th>시점</th><th>할 일</th><th>걸리는 시간</th><th>놓치면 생기는 일</th></tr></thead>
+        <tbody>
+          <tr><td class="k">수업 시작</td><td>일괄 출석 → 결석·지각만 수정 → 사유 입력</td><td class="c">3분</td><td>수업이 늦게 시작되고, 사유를 나중에 물어보게 된다</td></tr>
+          <tr><td class="k">수업 직후</td><td>필요한 보호자에게만 📞·💬 (확인 후 전송)</td><td class="c">1분</td><td>학부모가 아이의 상태를 모른 채 하루를 보낸다</td></tr>
+          <tr><td class="k">금요일</td><td>✏️ 다음 주 출석 문구·공지 수정</td><td class="c">5분</td><td>매번 문자를 새로 쓰게 되고, 공지를 빠뜨린다</td></tr>
+          <tr><td class="k">월말</td><td>CSV 저장 → JSON 백업 → 출석률 확인</td><td class="c">10분</td><td>기기를 바꾸거나 오류가 나면 기록을 잃는다</td></tr>
+          <tr><td class="k">분기 1회</td><td>명단 정리(숨김·추가), 문구 점검, 백업 파일 보관</td><td class="c">20분</td><td>퇴관한 관원이 계속 뜨고, 오래된 문구가 나간다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="ckbox" data-ckgroup="4">
+      <div class="ckhead"><h3>4차시 체크리스트</h3><span class="cnt" data-for="4">0 / 5</span></div>
+      <div class="ck">
+        <label><input type="checkbox" data-ck="l4-1"><span>미니 퀴즈 3문항을 설명으로 답했다.</span></label>
+        <label><input type="checkbox" data-ck="l4-2"><span>홈 화면에 추가해 아이콘으로 실행했다.</span></label>
+        <label><input type="checkbox" data-ck="l4-3"><span>비행기 모드에서도 앱이 열리는 것을 확인했다.</span></label>
+        <label><input type="checkbox" data-ck="l4-4"><span>운영 루틴 표를 내 현장 일정에 맞게 채웠다.</span></label>
+        <label><input type="checkbox" data-ck="l4-5"><span>5분 시연 발표와 동료 피드백을 마쳤다.</span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="note">
+      <span class="ic" aria-hidden="true">📌</span>
+      <span><b>발표 당일 준비.</b> ① 기기 충전·화면 잠금 해제 ② 예시 데이터로 전환(실제 이름·번호 숨기기) ③ 백업 파일 최신화 ④ 이 페이지를 새 탭에 열어 두고 ⑤ 타이머 5분 설정.
+        인터넷이 끊겨도 앱은 열리므로, 현장 와이파이가 불안해도 시연은 가능합니다.</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════ 앱 기능 요약 ══════════════════════ -->
+<section class="panel" id="tab-app" role="tabpanel" aria-labelledby="tabbtn-app" data-panel="app" hidden>
+
+  <div class="lhead">
+    <div class="lnum" aria-hidden="true">앱</div>
+    <div>
+      <div class="eyebrow">실제 개발 결과물 · 해동검도·택견전수관 운암·동림본관</div>
+      <h2>출석체크 웹앱 기능 요약</h2>
+      <p>이 4차시 과정의 결과물로 실제 제작한 앱입니다. 설치도, 서버도, 회원가입도 없이 <b>HTML 파일 하나</b>로 휴대폰 브라우저에서 바로 열립니다.
+        화면 예시의 이름은 개인정보 보호를 위해 ‘김○○’처럼 가렸습니다.</p>
+      <div class="chips"><span>단일 HTML</span><span>오프라인 동작</span><span>localStorage</span><span>홈 화면 추가</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:16px">
+    <div class="statrow">
+      <div class="stat g"><b>62</b><span>등록 관원</span></div>
+      <div class="stat bl"><b>68</b><span>보호자 연락처</span></div>
+      <div class="stat v"><b>4</b><span>출석 상태</span></div>
+      <div class="stat a"><b>3</b><span>문자 템플릿</span></div>
+      <div class="stat k"><b>0</b><span>외부 의존</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>한 화면에 담긴 기능</h2><span class="hint">현장에서 실제로 쓰는 순서</span></div>
+    <div class="fgrid">
+      <div class="f"><div class="fi" aria-hidden="true">👆</div><h3>원터치 출석·지각·결석</h3>
+        <p>관원 카드마다 큰 버튼 3개. 한 손 엄지로 누를 수 있는 높이로 만들고, 선택한 상태는 색으로 구분합니다. 같은 버튼을 다시 누르면 미체크로 풀립니다.</p>
+        <span class="why">수업 시작 3분 안에 전체 출석이 끝납니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">🔍</div><h3>이름·초성 검색</h3>
+        <p>이름 일부나 초성(‘ㄱㅅㅇ’), 섞어 쓰기(‘김ㅅ’)로 즉시 걸러집니다. 상태 칩(전체·미체크·출석·지각·결석)과 가나다순 정렬도 함께 씁니다.</p>
+        <span class="why">60명 중 한 명을 3초 안에 찾습니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">📝</div><h3>결석·지각 사유 메모</h3>
+        <p>지각이나 결석을 누르면 시트가 열립니다. 빠른 사유 칩 5개(감기·병원 / 학교·학원 / 가족행사 / 개인사정 / 여행)와 직접 입력을 함께 제공합니다.</p>
+        <span class="why">나중에 다시 물어보지 않아도 됩니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">✅</div><h3>일괄 출석</h3>
+        <p>‘미체크 N명 모두 출석으로 채우기’로 한 번에 처리한 뒤, 결석·지각만 골라 고칩니다. 대부분 출석인 날에 가장 빠른 순서입니다.</p>
+        <span class="why">60명 체크가 버튼 두 번으로 줄어듭니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">📊</div><h3>월간 현황과 출석률</h3>
+        <p>수업일수·출석·지각·결석 합계와 관원별 출석률, 결석·지각 사유 모아보기를 한 화면에서 봅니다. 출석률은 지각을 출석으로 계산합니다.</p>
+        <span class="why">월말 정산과 상담 자료가 바로 나옵니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">📞</div><h3>보호자 연락처 연결</h3>
+        <p>모·부·할머니 등 라벨과 함께 번호를 저장하고, 카드의 <b>📞 연락</b>을 누르면 번호 선택 → 전화·문자로 이어집니다. <b>tel:</b> 링크를 씁니다.</p>
+        <span class="why">연락처를 따로 찾을 필요가 없습니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">💬</div><h3>상태별 자동 문자 문구</h3>
+        <p>출석·지각·결석과 사유에 맞춰 문구가 자동으로 채워지고, <b>sms:</b> 링크로 문자 앱이 열립니다. 보내기 전 미리보기로 한 번 확인합니다.</p>
+        <span class="why">매번 문자를 새로 쓰지 않습니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">✏️</div><h3>주간 문구 커스텀</h3>
+        <p>상단 <b>✏️ 문구</b>에서 이번 주 출석 문구와 추가 공지를 고칩니다. {이름}·{날짜}는 자동 치환되고, 저장한 문구는 그 주 문자에 계속 쓰입니다.</p>
+        <span class="why">공지 하나 바꾸는 데 30초</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">💾</div><h3>CSV·JSON 백업</h3>
+        <p>이번 달 엑셀(CSV)과 전체 기록 CSV를 내려받고, JSON으로 통째로 백업·복원합니다. CSV는 엑셀에서 바로 열리도록 UTF-8로 저장합니다.</p>
+        <span class="why">기기를 바꿔도 기록이 남습니다</span></div>
+      <div class="f"><div class="fi" aria-hidden="true">📴</div><h3>완전 오프라인</h3>
+        <p>외부 CDN·폰트·라이브러리를 쓰지 않는 단일 파일입니다. 인터넷이 없어도 열리고, 크롬 ‘홈 화면에 추가’로 앱처럼 실행됩니다.</p>
+        <span class="why">도장·교실 와이파이가 약해도 작동합니다</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>화면 구성</h2><span class="hint">실제 화면을 예시 이름으로 다시 그린 그림</span></div>
+    <div class="demo">
+      <div class="phone" role="img" aria-label="출석부 화면 예시: 관원 카드와 출석·지각·결석 버튼, 하단 탭">
+        <div class="scr">
+          <div class="ph-top"><span class="lg">해동</span><b>해동검도 출석체크</b><i>?</i></div>
+          <div class="ph-date"><i>‹</i><b>11월 30일 (월)</b><i>›</i></div>
+          <div class="ph-sums">
+            <i><b>62</b>전체</i><i class="p"><b>31</b>출석</i><i class="l"><b>2</b>지각</i><i class="a"><b>1</b>결석</i><i><b>28</b>미체크</i>
+          </div>
+          <div class="ph-s">
+            <div class="ph-search">이름 또는 초성 검색 (예: 김ㅅ)</div>
+            <div class="ph-card">
+              <div class="ph-row"><b>김○○</b><span>11세 · 여</span><em>메모</em><em style="color:#0a5c37;border-color:#bfe4cf;background:#f2fcf6">📞 연락</em></div>
+              <div class="ph-btns"><i class="on">출석</i><i>지각</i><i>결석</i></div>
+            </div>
+            <div class="ph-card late">
+              <div class="ph-row"><b>이○○</b><span>9세 · 남</span><em>메모</em><em style="color:#0a5c37;border-color:#bfe4cf;background:#f2fcf6">📞 연락</em></div>
+              <div class="ph-btns"><i>출석</i><i class="onl">지각</i><i>결석</i></div>
+              <div class="ph-memo">지각 · 학교·학원</div>
+            </div>
+            <div class="ph-card">
+              <div class="ph-row"><b>박○○</b><span>12세 · 남</span><em>메모</em><em style="color:#0a5c37;border-color:#bfe4cf;background:#f2fcf6">📞 연락</em></div>
+              <div class="ph-btns"><i>출석</i><i>지각</i><i>결석</i></div>
+            </div>
+          </div>
+          <div class="ph-tabs"><i class="on">출석부</i><i>월간 현황</i><i>관리</i></div>
+        </div>
+      </div>
+      <div class="box">
+        <h3>구조와 저장 방식</h3>
+        <div class="scrollx">
+          <table class="t" style="min-width:0">
+            <tbody>
+              <tr><td class="k">형태</td><td>HTML 1개 파일(약 92KB) · 외부 CDN·폰트·아이콘 0건</td></tr>
+              <tr><td class="k">화면</td><td>출석부 / 월간 현황 / 관리 탭 + 사유 메모 시트, 보호자 연락 시트</td></tr>
+              <tr><td class="k">저장</td><td>브라우저 <b>localStorage</b>(기기·브라우저 단위) · 자동 저장</td></tr>
+              <tr><td class="k">연락</td><td><b>tel:</b> 전화 걸기 · <b>sms:</b> 문자 앱 호출(문구 자동 채움)</td></tr>
+              <tr><td class="k">내보내기</td><td>CSV 2종(이번 달 · 전체) · JSON 백업/복원</td></tr>
+              <tr><td class="k">설치</td><td>크롬 <b>⋮ → 홈 화면에 추가</b> (앱스토어 불필요)</td></tr>
+              <tr><td class="k">개인정보</td><td>이름·생년월일·보호자 번호만, 기기 밖 전송 없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="cal warn" style="margin-top:10px"><b>한계도 분명히</b>서버가 없으므로 여러 기기에서 같은 기록을 동시에 볼 수 없고, 브라우저 기록을 지우면 함께 사라집니다. 그래서 <b>월 1회 JSON 백업</b>이 운영 규칙입니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>3분 시연 스크립트</h2><span class="hint">4차시 발표에서 그대로 읽어도 됩니다</span></div>
+    <div class="card pad script">
+      <div class="step"><span class="t">0:00</span><div class="c"><h4>문제를 한 문장으로</h4><p>종이 출석부와 손으로 쓰던 문자 이야기, 그리고 걸리던 시간.</p>
+        <q>“예전에는 출석 확인에 7분, 학부모 문자에 10분이 걸렸습니다. 지금은 3분입니다.”</q></div></div>
+      <div class="step"><span class="t">0:30</span><div class="c"><h4>출석 — 일괄 출석과 초성 검색</h4><p>전체 출석을 채운 뒤, 결석한 관원을 초성으로 찾아 상태를 바꿉니다.</p>
+        <q>“60명 중 한 명을 ‘ㄱㅅㅇ’ 세 글자로 찾습니다.”</q></div></div>
+      <div class="step"><span class="t">1:10</span><div class="c"><h4>사유와 문자</h4><p>결석을 누르면 사유 시트, 칩 하나를 누르고 저장. 이어 📞 연락 → 💬 문자로 문구가 채워진 화면을 보여 줍니다.</p>
+        <q>“사유까지 들어간 문자가 15초 만에 준비됩니다. 보내기 전에 제가 한 번 봅니다.”</q></div></div>
+      <div class="step"><span class="t">2:00</span><div class="c"><h4>기록과 백업</h4><p>월간 현황에서 관원별 출석률과 사유 모음을 보이고, CSV·JSON 백업을 눌러 파일이 저장되는 것을 보여 줍니다.</p>
+        <q>“월말 정산이 10분입니다. 기록은 제 손안에 있고, 파일 하나로 옮길 수 있습니다.”</q></div></div>
+      <div class="step"><span class="t">2:40</span><div class="c"><h4>배운 것</h4><p>도구를 만든 경험을 한 문장으로. 성찰과 다음 확장을 예고합니다.</p>
+        <q>“좋은 앱은 기능이 많은 앱이 아니라, 제 손이 덜 가는 앱이었습니다.”</q></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>교육과정에서 이 앱을 쓴 이유</h2><span class="hint">교수 설계 관점</span></div>
+    <div class="grid3">
+      <div class="box"><h3>문제가 실제다</h3><p>가상의 과제가 아니라 수강생이 매일 하는 일입니다. 그래서 ‘연결’이 설명 없이도 자연스럽게 됩니다.</p></div>
+      <div class="box"><h3>결과가 손에 잡힌다</h3><p>4차시가 끝나면 파일 하나가 남습니다. 성취가 눈에 보이므로 ‘인출’과 ‘전이’를 확인하기 쉽습니다.</p></div>
+      <div class="box"><h3>한계까지 배운다</h3><p>서버가 없다는 한계, 개인정보의 책임, 자동화의 위험을 함께 다룹니다. 도구를 쓰는 태도까지 교육 내용이 됩니다.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="note">
+      <span class="ic" aria-hidden="true">🧭</span>
+      <span><b>다음 확장 아이디어.</b> ① 관원별 성장 기록(체력측정·급수)을 붙여 ‘학부모 리포트’로 ② QR로 입구에서 셀프 체크인 ③ 여러 지점 공유가 필요하면 구글 시트나 서버 저장으로 ④ 문자 자동 발송은 유료 문자 서비스와 계약이 필요하고, 그때는 발송 이력·수신 거부 관리가 함께 필요합니다.</span>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div><b>HTML 하나로 만드는 우리 현장 출석체크 웹앱</b> · 4차시 독립 교육과정 포트폴리오</div>
+    <div>AI 디지털 창작교육 지도사 1급 과정 · 2026. 11.</div>
+  </div>
+  <p style="margin-top:8px">이 페이지는 인터넷 없이도 열리도록 외부 폰트·CDN 없이 HTML 한 파일로 제작되었습니다. 인쇄 · PDF 저장 시 차시마다 새 페이지로 나뉩니다.
+    화면 예시의 이름은 개인정보 보호를 위해 가린 이름입니다.</p>
+</footer>
+
+<button class="timer-btn" id="timerBtn" type="button" aria-label="발표 타이머 열기" aria-expanded="false">⏱</button>
+<div class="tpanel" id="timerPanel" role="dialog" aria-label="발표 타이머">
+  <h3><span>발표 타이머</span><button type="button" id="timerClose" aria-label="닫기">✕</button></h3>
+  <div class="tdisp" id="timerDisp">00:00</div>
+  <div class="tsub" id="timerSub">차시 시간에 맞춰 설정하세요</div>
+  <div class="tpre">
+    <button type="button" data-min="5">5분</button>
+    <button type="button" data-min="10">10분</button>
+    <button type="button" data-min="15">15분</button>
+    <button type="button" data-min="30">30분</button>
+  </div>
+  <div class="tacts">
+    <button type="button" class="main" id="timerToggle">시작</button>
+    <button type="button" id="timerReset">초기화</button>
+  </div>
+  <p class="tnote">숫자를 누르면 그 시간부터 줄어듭니다. 0이 되면 ‘시간 종료’로 표시됩니다. (인쇄에는 나오지 않습니다)</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ── tabs ─────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var NAMES = tabs.map(function(t){ return t.dataset.tab; });
+  var current = 'overview';
+
+  function show(name, opts){
+    opts = opts || {};
+    if (NAMES.indexOf(name) < 0) name = 'overview';
+    panels.forEach(function(p){ p.hidden = (p.dataset.panel !== name); });
+    tabs.forEach(function(t){
+      var on = (t.dataset.tab === name);
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    current = name;
+    if (opts.push !== false){
+      try{ history.replaceState(null, '', '#' + name); }catch(e){}
+    }
+    if (opts.scroll !== false){
+      try{ window.scrollTo({ top: 0, behavior: 'auto' }); }catch(e){ window.scrollTo(0,0); }
+    }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ show(t.dataset.tab); });
+    t.addEventListener('keydown', function(ev){
+      var i = NAMES.indexOf(t.dataset.tab), n = NAMES.length, next = -1;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') next = (i + 1) % n;
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') next = (i - 1 + n) % n;
+      else if (ev.key === 'Home') next = 0;
+      else if (ev.key === 'End') next = n - 1;
+      if (next >= 0){
+        ev.preventDefault();
+        show(NAMES[next]);
+        tabs[next].focus();
+      }
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-goto]')).forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.goto); });
+  });
+
+  function fromHash(){
+    var h = (location.hash || '').replace('#','');
+    if (h && NAMES.indexOf(h) >= 0) show(h, { push:false });
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* ── responsive tables ────────────────── */
+  Array.prototype.slice.call(document.querySelectorAll('table.t')).forEach(function(tb){
+    var hs = Array.prototype.slice.call(tb.querySelectorAll('thead th')).map(function(th){
+      return (th.textContent || '').trim();
+    });
+    if (!hs.length) return;
+    Array.prototype.slice.call(tb.querySelectorAll('tbody tr')).forEach(function(tr){
+      Array.prototype.slice.call(tr.children).forEach(function(td, i){
+        if (hs[i]) td.setAttribute('data-label', hs[i]);
+      });
+    });
+    tb.setAttribute('data-stacked', '');
+  });
+
+  /* ── checklist ────────────────────────── */
+  var CK_KEY = 'attendance_portfolio_checks_v1';
+  var store = {};
+  try{ store = JSON.parse(localStorage.getItem(CK_KEY) || '{}') || {}; }catch(e){ store = {}; }
+
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-ck]'));
+
+  function saveStore(){
+    try{ localStorage.setItem(CK_KEY, JSON.stringify(store)); }catch(e){}
+  }
+  function updateProgress(){
+    var total = boxes.length, done = 0;
+    boxes.forEach(function(b){ if (b.checked) done++; });
+    var bar = document.getElementById('progBar');
+    var txt = document.getElementById('progTxt');
+    if (bar) bar.style.width = (total ? (done / total * 100) : 0) + '%';
+    if (txt) txt.textContent = done + ' / ' + total;
+    Array.prototype.slice.call(document.querySelectorAll('[data-ckgroup]')).forEach(function(g){
+      var key = g.dataset.ckgroup;
+      var all = g.querySelectorAll('input[data-ck]');
+      var got = g.querySelectorAll('input[data-ck]:checked');
+      var cnt = document.querySelector('.cnt[data-for="' + key + '"]');
+      if (cnt) cnt.textContent = got.length + ' / ' + all.length;
+    });
+  }
+
+  boxes.forEach(function(b){
+    var key = b.dataset.ck;
+    if (store[key]) b.checked = true;
+    b.addEventListener('change', function(){
+      store[key] = b.checked;
+      saveStore();
+      updateProgress();
+    });
+  });
+  updateProgress();
+
+  /* ── print ────────────────────────────── */
+  var pb = document.getElementById('printBtn');
+  if (pb) pb.addEventListener('click', function(){ window.print(); });
+
+  /* ── timer ────────────────────────────── */
+  var tBtn = document.getElementById('timerBtn');
+  var tPanel = document.getElementById('timerPanel');
+  var tClose = document.getElementById('timerClose');
+  var tDisp = document.getElementById('timerDisp');
+  var tSub = document.getElementById('timerSub');
+  var tToggle = document.getElementById('timerToggle');
+  var tReset = document.getElementById('timerReset');
+  var preBtns = Array.prototype.slice.call(document.querySelectorAll('.tpre button'));
+
+  var T = { preset: 0, left: 0, run: false, id: null, last: 0, ended: false };
+
+  function fmt(sec){
+    sec = Math.max(0, Math.round(sec));
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    return m + ':' + s;
+  }
+  function paint(){
+    if (!tDisp) return;
+    tDisp.textContent = fmt(T.left);
+    tDisp.classList.toggle('end', T.ended);
+    if (T.ended) tSub.textContent = '시간 종료';
+    else if (T.run) tSub.textContent = T.preset ? (T.preset + '분 타이머 · 진행 중') : '경과 시간 · 진행 중';
+    else tSub.textContent = T.preset ? (T.preset + '분 타이머 · 대기') : '숫자를 누르면 그 시간부터 줄어듭니다';
+    if (tToggle){
+      tToggle.textContent = T.run ? '일시정지' : (T.left > 0 ? '계속' : '시작');
+      tToggle.classList.toggle('on', T.run);
+    }
+    if (tBtn) tBtn.classList.toggle('running', T.run);
+  }
+  function stopId(){ if (T.id){ clearInterval(T.id); T.id = null; } }
+  function tick(){
+    var now = Date.now();
+    var d = (now - T.last) / 1000;
+    T.last = now;
+    if (T.preset){
+      T.left = Math.max(0, T.left - d);
+      if (T.left <= 0){
+        T.left = 0; T.run = false; T.ended = true;
+        stopId();
+      }
+    } else {
+      T.left += d;
+    }
+    paint();
+  }
+  function start(){
+    if (T.run) return;
+    if (T.preset && T.left <= 0) T.left = T.preset * 60;
+    T.ended = false;
+    T.run = true;
+    T.last = Date.now();
+    stopId();
+    T.id = setInterval(tick, 250);
+    paint();
+  }
+  function pause(){
+    T.run = false;
+    stopId();
+    paint();
+  }
+  function reset(){
+    pause();
+    T.ended = false;
+    T.left = T.preset ? T.preset * 60 : 0;
+    paint();
+  }
+  if (tToggle) tToggle.addEventListener('click', function(){ T.run ? pause() : start(); });
+  if (tReset) tReset.addEventListener('click', reset);
+  preBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      T.preset = parseInt(b.dataset.min, 10) || 0;
+      preBtns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      reset();
+    });
+  });
+  function openPanel(on){
+    if (!tPanel) return;
+    tPanel.classList.toggle('on', on);
+    if (tBtn) tBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (tBtn) tBtn.addEventListener('click', function(){ openPanel(!tPanel.classList.contains('on')); });
+  if (tClose) tClose.addEventListener('click', function(){ openPanel(false); });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && tPanel && tPanel.classList.contains('on')) openPanel(false);
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
