@@ -4,8 +4,9 @@ AI 디지털 창작교육 지도사 과정 「출석체크 웹앱 만들기(1~4�
 
 | 자료 | 주소 | 설명 |
 | --- | --- | --- |
+| 웹앱 포트폴리오 | https://haedongimmm-hash.github.io/-/portfolio.html | 앱 개발 목적·주요 기능·구조와 PWA·라이브 데모 QR·운영하며 고친 기록·강의 활용 방향. (제출물 ①) |
 | 출석체크 시연 데모 (PWA) | https://haedongimmm-hash.github.io/-/ | 가상 관원 12명 샘플로 출석·지각·결석 기록, 보호자 연락처와 문자 문구, 월간 현황, CSV 백업을 그대로 체험합니다. 휴대폰 홈 화면에 설치하면 인터넷 없이도 열립니다. |
-| 강의안 포트폴리오 | https://haedongimmm-hash.github.io/-/lecture.html | 1~4차시 독립 교육과정 포트폴리오(차시별 목표·활동·산출물·평가). |
+| 수업계획·지도안 | https://haedongimmm-hash.github.io/-/lecture.html | 전체 4차시 수업계획표 + 2차시 8단계 상세 설계(단계별 주제·활동·퍼실리테이션 기법·질문). (제출물 ②) |
 
 ## 안내
 

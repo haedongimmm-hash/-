@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#101d33">
-<meta name="description" content="AI 디지털 창작교육 지도사 1급 과정 · 4차시 독립 교육과정 포트폴리오. HTML 하나로 만드는 우리 현장 출석체크 웹앱.">
-<title>출석체크 웹앱 1~4차시 강의안 포트폴리오 | 해동검도·택견전수관</title>
+<meta name="description" content="AI 디지털 창작교육 지도사 1급 과정 제출물 ② — 수업계획·지도안. 전체 4차시 수업계획표와 2차시 8단계 상세 설계(단계별 주제·활동·퍼실리테이션 기법·질문).">
+<title>수업계획·지도안 (4차시 + 8단계 설계) | 조승희 · 해동검도·택견전수관 운암·동림본관</title>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none}
@@ -512,6 +512,51 @@ footer b{color:var(--ink2)}
   footer{max-width:none;padding:0}
   .foot-in{border-top:1px solid #000}
 }
+
+/* ── 제출본 보완분 ─────────────────────── */
+.substrip{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:11px 15px;box-shadow:var(--shadow);margin-bottom:14px;font-size:12px;font-weight:800;color:var(--sub)}
+.substrip b{color:var(--ink)}
+.substrip .sp{width:1px;height:14px;background:var(--line)}
+.substrip .tag{background:var(--violet-bg);color:var(--violet);border:1px solid var(--violet-line);border-radius:999px;padding:3px 10px;font-size:11px}
+.spark{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.spark span{font-size:11.5px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:9px;padding:5px 9px;color:var(--ink2)}
+.spark span b{color:var(--blue)}
+.sd{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:13px;break-inside:avoid}
+.sd-h{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;background:linear-gradient(180deg,#f6f9ff,#fff);border-bottom:1px solid var(--line2)}
+.sd-n{flex:none;width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;font-size:17px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+.sd-h h3{font-size:16px;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+.sd-h .dfn{font-size:12px;font-weight:600;color:var(--sub);margin-top:2px;line-height:1.5}
+.sd-h .tm{margin-left:auto;flex:none;font-size:11.5px;font-weight:900;color:#fff;background:var(--ink);border-radius:999px;
+  padding:5px 11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sd-grid{display:grid;grid-template-columns:1fr 1.3fr}
+.sd-cell{padding:12px 16px;border-bottom:1px solid var(--line2)}
+.sd-cell:nth-child(odd){border-right:1px solid var(--line2)}
+.sd-cell h4{font-size:11px;font-weight:900;color:var(--blue);letter-spacing:.04em;margin-bottom:5px}
+.sd-cell.f h4{color:var(--green)}
+.sd-cell.q h4{color:var(--violet)}
+.sd-cell p,.sd-cell li{font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.62}
+.sd-cell ol,.sd-cell ul{padding-left:16px;display:grid;gap:4px}
+.sd-cell li::marker{color:var(--blue);font-weight:900}
+.sd-cell.q li::marker{color:var(--violet)}
+.sd-cell .tech{display:inline-block;background:var(--green-bg);border:1px solid var(--green-line);color:var(--green);
+  border-radius:7px;padding:2px 7px;font-size:11px;font-weight:900;margin-bottom:5px}
+.sd-foot{display:flex;flex-wrap:wrap;gap:12px;padding:10px 16px;background:#fbfcff;font-size:12px;font-weight:700;color:var(--sub)}
+.sd-foot b{color:var(--ink2)}
+@media screen and (max-width:720px){
+  .sd-grid{grid-template-columns:1fr}
+  .sd-cell:nth-child(odd){border-right:0}
+  .sd-h{flex-wrap:wrap}
+  .sd-h .tm{margin-left:0}
+}
+@media print{
+  .substrip,.spark span{box-shadow:none;border-color:#999}
+  .sd{box-shadow:none;border-color:#999}
+  .sd-h{background:#f4f4f4}
+  .sd-n{background:#000}
+  .sd-h .tm{background:#000}
+}
 </style>
 </head>
 <body>
@@ -521,8 +566,8 @@ footer b{color:var(--ink2)}
   <div class="top-in">
     <div class="mark" aria-hidden="true">출</div>
     <div class="brand">
-      <div class="eyebrow">AI 디지털 창작교육 지도사 1급 · 4차시 독립 교육과정 포트폴리오</div>
-      <h1>HTML 하나로 만드는 <span class="thin">우리 현장 출석체크 웹앱</span></h1>
+      <div class="eyebrow">AI 디지털 창작교육 지도사 1급 과정 · 제출물 ② 수업계획·지도안</div>
+      <h1>수업계획·지도안 <span class="thin">— 4차시 + 8단계 설계</span></h1>
     </div>
     <div class="top-actions">
       <button class="print-btn" id="printBtn" type="button" title="인쇄하거나 PDF로 저장" aria-label="인쇄하거나 PDF로 저장"><span class="pi" aria-hidden="true">🖨</span><span class="pm" aria-hidden="true">PDF</span><span class="pl">인쇄 · PDF</span></button>
@@ -530,6 +575,7 @@ footer b{color:var(--ink2)}
   </div>
   <nav class="tabs" role="tablist" aria-label="강의안 목차">
     <button class="tab on" role="tab" id="tabbtn-overview" aria-controls="tab-overview" aria-selected="true" data-tab="overview">전체 개요</button>
+    <button class="tab" role="tab" id="tabbtn-design8" aria-controls="tab-design8" aria-selected="false" tabindex="-1" data-tab="design8"><span class="n">8</span>8단계 설계</button>
     <button class="tab" role="tab" id="tabbtn-lesson1" aria-controls="tab-lesson1" aria-selected="false" tabindex="-1" data-tab="lesson1"><span class="n">1</span>1차시</button>
     <button class="tab" role="tab" id="tabbtn-lesson2" aria-controls="tab-lesson2" aria-selected="false" tabindex="-1" data-tab="lesson2"><span class="n">2</span>2차시</button>
     <button class="tab" role="tab" id="tabbtn-lesson3" aria-controls="tab-lesson3" aria-selected="false" tabindex="-1" data-tab="lesson3"><span class="n">3</span>3차시</button>
@@ -541,6 +587,16 @@ footer b{color:var(--ink2)}
 <main>
 <!-- ══════════════════════ 전체 개요 ══════════════════════ -->
 <section class="panel" id="tab-overview" role="tabpanel" aria-labelledby="tabbtn-overview" data-panel="overview">
+
+  <div class="substrip">
+    <span class="tag">제출물 ②</span>
+    <span>수업계획·지도안 <b>4차시 + 8단계 설계(2차시)</b></span>
+    <span class="sp" aria-hidden="true"></span>
+    <span>작성자 <b>조승희</b></span>
+    <span>해동검도·택견전수관 운암·동림본관</span>
+    <span class="sp" aria-hidden="true"></span>
+    <span>2026. 12. 05.</span>
+  </div>
 
   <div class="hero">
     <span class="htag">📑 4차시 독립 교육과정 · 개발 포트폴리오</span>
@@ -562,6 +618,68 @@ footer b{color:var(--ink2)}
     <div class="meta"><dt>수업 형태</dt><dd>실습 중심<span>개인 작업 + 2인 짝 활동</span></dd></div>
     <div class="meta"><dt>최종 산출물</dt><dd>출석체크 앱 + 포트폴리오<span>명세서 · 테스트 기록 · 운영 루틴</span></dd></div>
   </dl>
+
+  <div class="sec" id="plan4">
+    <div class="sec-h"><h2>전체 4차시 수업계획표</h2><span class="hint">주제 · 학습목표 · 주요 활동 · 소요 시간 · 산출물</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead><tr><th>차시</th><th>주제</th><th>학습목표</th><th>주요 활동</th><th>소요 시간</th><th>산출물</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="k">1차시</td>
+            <td class="k">문제 발견과 앱 설계</td>
+            <td>현장에서 겪은 출석·결석 확인·보호자 연락의 불편을 장면과 숫자로 말하고, 좋은 현장 앱의 3요소를 기준으로 <b>요구사항 명세서 1장</b>을 완성할 수 있다.</td>
+            <td>경험 질문 Opener → 불편 포스트잇 분류 → 좋은 앱 3요소 정리 → 명세서 작성 → 2인 교차 검토</td>
+            <td class="c"><b>60분</b></td>
+            <td>요구사항 명세서 1장</td>
+          </tr>
+          <tr>
+            <td class="k">2차시<br><span class="b v" style="margin-top:4px">상세 설계</span></td>
+            <td class="k">HTML 웹앱 기본 구현</td>
+            <td>단일 HTML이 <b>화면·기록·동작</b>을 한 파일에 담는 구조를 설명하고, AI에게 단계별로 요청해 관원 명단·초성 검색·원터치 출석·사유 메모·일괄 출석을 구현할 수 있다.</td>
+            <td>명세서 회상 → 완성 앱 체험 → 세 칸 구조 강의 → <b>5단계 구현 미션</b> → 짝 크로스 점검 → 체크리스트 인출 → 내일 시나리오</td>
+            <td class="c"><b>90분</b></td>
+            <td>앱 v1 + 사용성 점검 기록</td>
+          </tr>
+          <tr>
+            <td class="k">3차시</td>
+            <td class="k">현장 기능 고도화와 성찰</td>
+            <td>보호자 연락처와 상태별 문자 문구를 연결하고, 본인 번호로 실제 테스트한 결과를 근거로 <b>‘확인 후 전송’</b> 원칙을 설명할 수 있다.</td>
+            <td>A/B 사전예측 질문 → 연락처·문구 붙이기 → 본인 번호 실사용 테스트 → 결과 분석·원인 찾기 → 3원리 짝 설명 → 연습문제</td>
+            <td class="c"><b>90분</b></td>
+            <td>앱 v2 + 테스트 기록지</td>
+          </tr>
+          <tr>
+            <td class="k">4차시</td>
+            <td class="k">현장 적용과 포트폴리오 발표</td>
+            <td>앱을 기기에 설치해 <b>운영 루틴</b>을 확정하고, 문제 → 시연 → 변화 구조로 5분 발표할 수 있다.</td>
+            <td>미니 퀴즈 → 홈 화면 추가 → 운영 루틴 표 작성 → 5분 시연 → 동료 피드백(Keep·Add·Next) → 통합 카드</td>
+            <td class="c"><b>90분</b></td>
+            <td>운영 루틴 1장 + 발표</td>
+          </tr>
+          <tr>
+            <td class="k">합계</td>
+            <td colspan="3"><b>4차시 독립 교육과정 · 단일 주제 완결형</b> — 1차시 산출물(명세서)이 2차시 입력, 2차시 산출물(앱 v1)이 3차시 입력으로 이어집니다.</td>
+            <td class="c"><b>330분</b></td>
+            <td>앱 + 4종 기록물</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="spark">
+      <span>1차시 <b>60분</b> 문제·설계</span>
+      <span>2차시 <b>90분</b> 구현 · <b>8단계 상세 설계</b></span>
+      <span>3차시 <b>90분</b> 현장 기능·성찰</span>
+      <span>4차시 <b>90분</b> 적용·발표</span>
+      <span>8단계 <b>① 연결 → ⑧ 통합</b> 한 바퀴</span>
+    </div>
+    <div class="note" style="margin-top:11px">
+      <span class="ic" aria-hidden="true">🧭</span>
+      <span><b>4차시 중 1개 차시를 8단계로 상세 설계했습니다 — 2차시.</b>
+        위쪽 <b>‘8단계 설계’</b> 탭에서 단계별 주제·활동·퍼실리테이션 기법·관련 질문을 한눈에 보실 수 있습니다.
+        (1차시는 ①연결~③개념화에서 끝나 <b>④연습</b>이 없고, 3·4차시는 이미 만든 앱을 고치는 차시라 8단계 전체를 한 바퀴 돌 수 있는 차시는 2차시입니다.)</span>
+    </div>
+  </div>
 
   <div class="sec" style="margin-top:22px">
     <div class="sec-h"><h2>이 과정이 바꾸려는 것</h2><span class="hint">문제 → 설계 → 구현 → 현장</span></div>
@@ -833,6 +951,358 @@ footer b{color:var(--ink2)}
       <span class="ic" aria-hidden="true">🔒</span>
       <span><b>개인정보 안내.</b> 이 과정의 결과물인 앱에는 관원 62명과 보호자 연락처 68건이 들어 있지만, <b>이 포트폴리오 페이지에는 이름·전화번호 등 실제 개인정보를 넣지 않았습니다.</b>
         화면 예시는 ‘김○○’처럼 가린 이름으로 다시 그렸고, 실제 앱 시연은 본인 기기에서 직접 여는 방식으로 진행합니다. 발표 자료를 외부에 공유할 때도 앱 파일 자체를 함께 올리지 않도록 안내합니다.</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════ 8단계 설계 (2차시) ══════════════════════ -->
+<section class="panel" id="tab-design8" role="tabpanel" aria-labelledby="tabbtn-design8" data-panel="design8" hidden>
+
+  <div class="lhead">
+    <div class="lnum">8</div>
+    <div>
+      <div class="eyebrow">4차시 중 1차시 상세 설계 · 2차시 ‘HTML 웹앱 기본 구현’ · 90분</div>
+      <h2>8단계 학습여정으로 설계한 2차시</h2>
+      <p>4차시 중 <b>가장 핵심이 되는 2차시</b>를 골라, 책자의 <b>8단계 설계</b>에 따라 단계별 주제와 활동을 배치하고
+        단계마다 퍼실리테이션 기법과 강사 발문을 설계했습니다. 단계별 시간을 모두 더하면 <b>90분</b>입니다.</p>
+      <div class="chips"><span>① 연결 → ⑧ 통합 한 바퀴</span><span>90분 = 5+5+15+40+10+5+5+5</span><span>산출물 · 앱 v1 + 점검 기록 + 적용 카드</span></div>
+    </div>
+  </div>
+
+  <div class="sec" style="margin-top:18px">
+    <div class="sec-h"><h2>왜 2차시인가</h2><span class="hint">8단계를 한 바퀴 돌 수 있는 유일한 차시</span></div>
+    <div class="card pad">
+      <p class="lead2">8단계는 ‘경험 → 개념 → 수행 → 행동’으로 이어지므로, <b>직접 만들어 보는 단계(④ 연습)</b>가 그 안에 있어야 한 바퀴가 완성됩니다.
+        1차시는 ①연결·②경험·③개념화에서 끝나 ④가 없고, 3·4차시는 이미 만든 앱을 고치고 발표하는 차시라 ①~③이 다시 시작되지 않습니다.
+        반면 2차시는 명세서를 회상해 연결하고(①), 완성 앱을 먼저 겪고(②), 구조를 개념으로 세운 뒤(③), <b>직접 5단계로 만들고</b>(④),
+        짝의 손에서 결과를 돌아보고(⑤), 자료 없이 꺼내고(⑥), 내일 아침에 붙이고(⑦), 한 문장으로 묶는(⑧) 전 과정이 90분 안에 들어갑니다.</p>
+      <p class="lead2" style="margin-top:8px">또한 선생님 기준 1)의 “<b>앱 개발에 목적성을 두고</b>”에 가장 직접적으로 답하는 차시입니다. 책자 8단계 카드의
+        <b>‘④ 직접 해보기’</b>가 실제로 일어나는 시간이고, 수강생 손에 <b>결과물(앱 v1)</b>이 남습니다.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>8단계 설계 한눈에 보기</h2><span class="hint">단계 → 주제 → 활동 → 기법 → 질문 → 시간</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead><tr><th>단계</th><th>단계별 주제</th><th>주요 활동</th><th>퍼실리테이션 기법</th><th>관련 질문(대표)</th><th>시간</th></tr></thead>
+        <tbody>
+          <tr><td class="k">① 연결</td><td><b>1차시에 적은 내 명세서에서, 오늘 만들 첫 한 줄</b></td><td>명세서 회상 → 개인 메모 → 짝 공유 → 목표 화면 3개</td><td>경험 질문 Opener (워크북 42쪽 · 8단계 위치: 연결)</td><td>“지난 시간 명세서에 형광펜 칠한 것 중, 내일 아침 수업에서 가장 먼저 쓰고 싶은 기능 하나는 무엇인가요?”</td><td class="c"><b>5분</b></td></tr>
+          <tr><td class="k">② 경험</td><td><b>완성된 앱을 ‘사용자’로 먼저 겪어 보기</b></td><td>데모 체험 미션 3종 → 예측·실행 비교 → 한 줄 메모</td><td>사전예측(Predict–Observe–Explain) + 체험 미션 3종</td><td>“직접 눌러 보니 손이 머뭇거린 곳은 어디였나요?”</td><td class="c"><b>5분</b></td></tr>
+          <tr><td class="k">③ 개념화</td><td><b>파일 하나에 든 세 칸, 그리고 브라우저 서랍</b></td><td>세 칸 시연 → 카드 분류 → 3단 프롬프트 정리</td><td>패턴 찾기(카드 소팅) + 개념 지도(칠판 3칸 도식)</td><td>“출석·월간·관리 세 화면에서 공통으로 반복되는 요소 3가지는 무엇인가요?”</td><td class="c"><b>15분</b></td></tr>
+          <tr><td class="k">④ 연습</td><td><b>5단계 미션으로 내 앱 v1 만들기</b></td><td>명단 → 검색 → 출석 → 사유 → 집계 (5단계)</td><td>3단 프롬프트(역할·맥락 → 화면 구조 → 동작 규칙) + ‘지금 화면 확인’ 진행 규칙 + 타이머 공지 + 짝 도움</td><td>“이번 단계에서 AI에게 반드시 말해야 할 조건 두 가지는 무엇인가요?”</td><td class="c"><b>40분</b></td></tr>
+          <tr><td class="k">⑤ 성찰</td><td><b>짝의 손에서 내 앱은 어땠나 — 결과를 돌아보기</b></td><td>짝 크로스 체험 → 3-2-1 회고 → 원인 분류 → 즉시 수정</td><td>3-2-1 회고 + 원인 분석(Why를 두 번) + 짝 크로스 체험(참여 축)</td><td>“짝이 3초 안에 못 찾은 이름이 있었나요? 왜 못 찾았을까요?”</td><td class="c"><b>10분</b></td></tr>
+          <tr><td class="k">⑥ 인출</td><td><b>자료 없이 꺼내기 — 다섯 문항과 60초 설명</b></td><td>빈칸 5문항 → 60초 짝 설명 → 오답 표시</td><td>클로즈 테스트(빈칸 채우기) + 짝 설명(Teach-back)</td><td>“교재를 덮고, 이 앱이 기록을 어디에 저장하는지 30초로 설명해 보세요.”</td><td class="c"><b>5분</b></td></tr>
+          <tr><td class="k">⑦ 전이</td><td><b>내일 아침 3분 — 내 현장에 붙이기</b></td><td>내일 아침 3분 카드 → 홈 화면 추가 리허설</td><td>액션 플랜 1장(현장 적용 카드) + 리허설</td><td>“내일 아침 수업 시작 3분, 누가 어떤 순서로 누를 것인가요?”</td><td class="c"><b>5분</b></td></tr>
+          <tr><td class="k">⑧ 통합</td><td><b>배움을 행동으로 — 나의 앱 한 문장</b></td><td>한 문장 카드 → 3명 발표 → 다음 차시 예고</td><td>한 문장 통합 카드 + 갤러리 워크</td><td>“오늘 90분 전의 나와 지금의 나 사이에 무엇이 생겼나요?”</td><td class="c"><b>5분</b></td></tr>
+        </tbody>
+      </table>
+      <div style="padding:11px 14px;border-top:1px solid var(--line2);font-size:12px;font-weight:800;color:var(--sub)">
+        합계 90분 · “배움은 경험에서 시작되고, 행동으로 완성된다.”
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>단계별 상세 설계</h2><span class="hint">단계마다 주제 · 활동 · 기법 · 질문 · 산출물</span></div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">①</div>
+        <div>
+          <h3>연결</h3>
+          <div class="dfn">학습자의 경험·문제·사전지식과 오늘의 학습을 연결한다. (8단계 카드: “지금, 나와 연결하기”)</div>
+        </div>
+        <span class="tm">5분 · 1블록 앞 (0:00–0:05)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>1차시에 적은 내 명세서에서, 오늘 만들 첫 한 줄</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>1분 회상</b> — 1차시 명세서를 펼쳐 오늘 만들 기능 3개에 형광펜을 칠한다.</li><li><b>30초 개인 메모</b> — “이 중 내일 아침 수업에서 가장 먼저 쓰고 싶은 기능 하나와 그 이유”.</li><li><b>2인 공유</b> — 짝에게 1분씩 말한다. 이유까지 말하게 한다.</li><li><b>전체 2~3명</b> — 발언을 칠판에 ‘오늘의 목표 화면’ 3개로 적어 붙인다.</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech">경험 질문 <b>Opener</b> (워크북 42쪽 · 8단계 위치: 연결)</span>
+          <p>42쪽 진행 절차를 5분용으로 축약: ① 오늘 주제와 직결된 경험 질문 1개 제시 → ② 30~60초 개인 생각·메모 → ③ 2~3인 공유 → ④ 2~3사례만 전체에서 듣기 → ⑤ 나온 경험을 오늘 학습목표와 연결. 권장 시간 3~7분 안에서 운영합니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“지난 시간 명세서에 형광펜 칠한 것 중, <b>내일 아침 수업에서 가장 먼저 쓰고 싶은 기능</b> 하나는 무엇인가요?”</li><li>“그 기능이 없어서 불편했던 장면을 30초로 말한다면 어떤 장면인가요?”</li><li>“오늘 90분이 끝났을 때, 내 화면에 <b>무엇이 보이면 성공</b>인가요?”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · 칠판 ‘오늘의 목표 화면’ 3개 · 개인 메모 1줄</span><span><b>유의점</b> · 경험을 길게 공유시키는 것이 목적이 아니라 <b>오늘 배움의 필요성</b>을 분명히 만드는 것이 목적입니다. 5분을 넘기지 않습니다.</span></div>
+    </div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">②</div>
+        <div>
+          <h3>경험</h3>
+          <div class="dfn">경험을 듣기 전에 사례·본보기·선입견을 먼저 만나게 한다. (8단계 카드: “먼저 경험하기”)</div>
+        </div>
+        <span class="tm">5분 · 1블록 뒤 (0:05–0:10)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>완성된 앱을 ‘사용자’로 먼저 겪어 보기</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>3분 체험 미션</b> — 링크·QR로 데모를 열고 ① 관원 한 명 출석 ② 지각 한 명에 사유 ‘병원’ 남기기 ③ 월간 현황에서 오늘 출석률 확인.</li><li><b>예측 → 실행 → 확인</b> — 미션 전에 “출석 버튼 한 번 누르는 데 몇 초 걸릴까?”를 손들어 예측하고, 실제 시간을 재어 비교한다.</li><li><b>한 줄 메모</b> — 예상과 달랐던 점, 손이 머뭇거린 곳을 한 줄로 적는다.</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech"><b>사전예측(Predict–Observe–Explain)</b> + 체험 미션 3종</span>
+          <p>워크북 42쪽 옆 ‘02. 사전예측’(8단계 위치: 연결)의 구조를 경험 단계 진입에 맞게 적용했습니다. 예측을 먼저 적게 하면 관찰이 구체해지고, 다음 단계인 개념화에서 “왜 그렇게 되는가”를 스스로 묻게 됩니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“직접 눌러 보니 <b>손이 머뭇거린 곳</b>은 어디였나요?”</li><li>“예상보다 오래 걸린 동작과, 예상보다 빨랐던 동작은 무엇이었나요?”</li><li>“이 화면에서 <b>내 명단·내 이름</b>으로 바뀌어야 하는 것은 무엇인가요?”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · 체험 메모 1줄 (불편했던 점 · 좋았던 점)</span><span><b>유의점</b> · 데모는 가상 관원 12명입니다. 실제 명단은 절대 쓰지 않는다는 규칙을 이 단계에서 먼저 말합니다.</span></div>
+    </div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">③</div>
+        <div>
+          <h3>개념화</h3>
+          <div class="dfn">경험에서 발견한 패턴을 이론·원리·모델로 정리한다. (8단계 카드: “패턴을 개념으로 정리하기”)</div>
+        </div>
+        <span class="tm">15분 · 2블록 (0:10–0:25)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>파일 하나에 든 세 칸, 그리고 브라우저 서랍</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>강사 시연 5분</b> — 단일 HTML의 세 칸: head(설정) · body(화면) · script(동작), 그리고 기록이 저장되는 localStorage ‘서랍’.</li><li><b>분류 활동 6분</b> — 모둠 3~4명이 데모 화면을 보며 카드 12장을 <b>설정 / 화면 / 동작</b>으로 나눠 붙인다.</li><li><b>정리 4분</b> — AI 요청 3단(역할·맥락 / 화면 구조 / 동작 규칙)을 판서하고, 나쁜 요청과 좋은 요청을 나란히 비교한다.</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech"><b>패턴 찾기(카드 소팅)</b> + 개념 지도(칠판 3칸 도식)</span>
+          <p>워크북 42~88쪽 실전 교수기법의 세 축 중 ‘활동’에 해당합니다. 설명을 줄이고 손으로 분류하게 한 뒤, 분류 결과를 칠판 도식으로 묶어 개념으로 올립니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“출석·월간·관리 세 화면에서 <b>공통으로 반복되는 요소</b> 3가지는 무엇인가요?”</li><li>“이름·날짜·상태는 <b>어디에 저장</b>되어 있을까요? 새로고침해도 왜 남아 있을까요?”</li><li>“요청에서 조건을 빼면 AI는 <b>무엇을 마음대로</b> 정할까요?”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · 3층 구조 카드(관원 / 기록 / 문자 문구) · 3단 프롬프트 메모</span><span><b>유의점</b> · “한 번에 다 시키면 한 번에 다 틀린다”를 이 단계에서 몸으로 이해시킵니다. 예시는 실제 문장으로 비교해 보여 줍니다.</span></div>
+    </div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">④</div>
+        <div>
+          <h3>연습</h3>
+          <div class="dfn">개념을 직접 사용해 본다 — 해보기·풀어보기·만들어보기·적용해보기. (8단계 카드: “직접 해보기”)</div>
+        </div>
+        <span class="tm">40분 · 3블록 (0:25–1:05)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>5단계 미션으로 내 앱 v1 만들기</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>① 명단 넣기 6분</b> — 엑셀의 이름·생년월일을 배열로 바꿔 넣기</li><li><b>② 찾기 8분</b> — 이름 일부·초성(‘ㄱㅅㅇ’)·섞어 쓰기 검색, 상태 칩과 가나다 정렬</li><li><b>③ 원터치 출석 8분</b> — 출석·지각·결석 버튼, 선택 색 구분, 다시 누르면 해제</li><li><b>④ 사유 메모 10분</b> — 지각·결석 시 사유 시트, 빠른 사유 칩 5개 + 직접 입력</li><li><b>⑤ 집계·백업 8분</b> — 일괄 출석, 월간 현황, CSV 내려받기, JSON 백업</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech"><b>3단 프롬프트</b>(역할·맥락 → 화면 구조 → 동작 규칙) + ‘지금 화면 확인’ 진행 규칙 + 타이머 공지 + 짝 도움</span>
+          <p>단계마다 ① 요청 → ② 저장 후 새로고침 → ③ 화면 확인 → ④ 다음 단계로. 먼저 끝난 사람은 옆 사람 화면을 1분 봐 주는 ‘짝 도움’ 역할을 맡아 대기 시간을 없앱니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“이번 단계에서 AI에게 <b>반드시 말해야 할 조건</b> 두 가지는 무엇인가요?”</li><li>“지금 화면이 내가 원한 것과 다르다면, <b>무엇을 근거로</b> 그렇게 판단했나요?”</li><li>“안 될 때 ‘안 돼요’ 대신, 무엇이 안 되는지 어떻게 <b>한 문장</b>으로 쓸까요?”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · 출석체크 앱 v1 (HTML 1개)</span><span><b>유의점</b> · 개인정보 주의 — 개인 노트북에서만 작업하고, 완성 파일을 단체 채팅방에 올리지 않습니다. 수업 후 명단 파일은 삭제합니다.</span></div>
+    </div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">⑤</div>
+        <div>
+          <h3>성찰</h3>
+          <div class="dfn">수행 결과의 원인과 의미를 분석한다. (8단계 카드: “왜 이런 결과가 나왔을까? 무엇을 배우게 되었나?”)</div>
+        </div>
+        <span class="tm">10분 · 4블록 앞 (1:05–1:15)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>짝의 손에서 내 앱은 어땠나 — 결과를 돌아보기</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>짝 크로스 체험 3분</b> — 짝의 휴대폰에서 내 앱을 열어 3가지 점검: 엄지로 닿는가 / 한눈에 읽히는가 / 되돌릴 수 있는가.</li><li><b>3-2-1 회고 3분</b> — 잘된 것 3, 막힌 것 2, 다음에 바꿀 것 1을 개인으로 적는다.</li><li><b>원인 분류 2분</b> — 막힌 지점을 요청 / 자료 / 확인 절차 중 어디서 생겼는지 짝과 나눈다.</li><li><b>즉시 수정 2분</b> — 가장 아쉬운 1가지를 그 자리에서 AI에게 요청해 고치고 전·후 화면을 캡처한다.</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech"><b>3-2-1 회고</b> + 원인 분석(Why를 두 번) + 짝 크로스 체험(참여 축)</span>
+          <p>칭찬과 지적을 섞지 않고, ‘결과 → 원인 → 다음 행동’ 순서로 적게 합니다. 원인을 사람 탓이 아니라 요청·자료·절차로 분류하게 하는 것이 핵심입니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“짝이 3초 안에 못 찾은 이름이 있었나요? <b>왜</b> 못 찾았을까요?”</li><li>“가장 오래 막힌 지점은 어디였고, 원인은 <b>요청·자료·절차</b> 중 무엇이었나요?”</li><li>“다시 한다면 <b>프롬프트에서 무엇을 바꾸겠습니까?</b>”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · 사용성 점검 기록 1장 (발견 1 + 수정 1)</span><span><b>유의점</b> · “내 눈에는 다 보이는데 남의 손에서는 안 눌린다”는 감각을 언어로 남기게 합니다. 이 기록이 3차시 개선 목록이 됩니다.</span></div>
+    </div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">⑥</div>
+        <div>
+          <h3>인출</h3>
+          <div class="dfn">자료 없이 핵심을 기억에서 꺼낸다. (8단계 카드: “기억에서 꺼내기” · 필기: 연습문제풀기)</div>
+        </div>
+        <span class="tm">5분 · 4블록 뒤 (1:15–1:20)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>자료 없이 꺼내기 — 다섯 문항과 60초 설명</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>빈칸 5문항 2분</b> — ① 세 칸의 이름 ② 기록 저장 위치 ③ 출석 상태 4종 ④ 백업 방법 ⑤ 인터넷이 끊겨도 되는 일</li><li><b>짝 설명 2분</b> — “내 앱은 어디에 어떻게 저장되는가”를 교재를 덮고 60초로 설명한다.</li><li><b>오답 표시 1분</b> — 틀린 1개에 표시하고, 왜 틀렸는지 한 줄로 적는다.</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech"><b>클로즈 테스트</b>(빈칸 채우기) + <b>짝 설명(Teach-back)</b></span>
+          <p>8단계 카드 6번에 손글씨로 적힌 ‘연습문제풀기’를 그대로 실행하는 단계입니다. 설명을 못 하면 이해가 아니라 암기이므로, 짝에게 말해 보게 하여 스스로 판정하게 합니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“교재를 덮고, 이 앱이 기록을 <b>어디에 저장</b>하는지 30초로 설명해 보세요.”</li><li>“출석 상태 네 가지를 <b>순서 없이</b> 말해 보세요.”</li><li>“인터넷이 끊기면 <b>무엇이 되고, 무엇이 안 되나요?</b>”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · 5문항 답안 (오답 1개 표시)</span><span><b>유의점</b> · 정답을 바로 알려 주지 않고, 짝이 서로 채점하게 합니다. 강사는 많이 틀린 문항 1개만 전체에 짚어 줍니다.</span></div>
+    </div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">⑦</div>
+        <div>
+          <h3>전이</h3>
+          <div class="dfn">새로운 상황과 실제 현장에 적용한다. (8단계 카드: “새로운 상황 / 실제 현장” · 필기: 현장적용)</div>
+        </div>
+        <span class="tm">5분 · 5블록 앞 (1:20–1:25)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>내일 아침 3분 — 내 현장에 붙이기</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>시나리오 카드 3분</b> — ‘내일 아침 3분’을 누가·언제·무엇을 누르는 순서로 적는다.</li><li><b>리허설 1분</b> — 크롬 ⋮ → ‘홈 화면에 추가’를 그 자리에서 해 보고 아이콘으로 다시 연다.</li><li><b>다음 차시 준비 1분</b> — 보호자 연락처를 ‘동의받은 범위에서’ 준비해 오도록 안내한다.</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech"><b>액션 플랜 1장(현장 적용 카드)</b> + 리허설</span>
+          <p>배운 것을 ‘안다’에서 ‘내일 한다’로 옮기는 단계입니다. 추상적인 다짐 대신 시간·사람·동작이 들어간 문장으로 적게 합니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“내일 아침 수업 시작 3분, <b>누가 어떤 순서로</b> 누를 것인가요?”</li><li>“보호자께 이 앱을 <b>한 문장</b>으로 설명한다면?”</li><li>“내 현장에서 이 앱이 <b>안 맞는 부분</b>은 어디인가요?”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · 현장 적용 카드 1장 (내일 아침 3분 시나리오)</span><span><b>유의점</b> · ‘안 맞는 부분’을 반드시 묻게 합니다. 한계를 아는 사람이 도구를 오래 씁니다.</span></div>
+    </div>
+    <div class="sd">
+      <div class="sd-h">
+        <div class="sd-n" aria-hidden="true">⑧</div>
+        <div>
+          <h3>통합</h3>
+          <div class="dfn">핵심과 행동을 묶어 학습을 마무리한다. (8단계 카드: “배움을 행동으로! / 나의 배움으로 완성하기”)</div>
+        </div>
+        <span class="tm">5분 · 5블록 뒤 (1:25–1:30)</span>
+      </div>
+      <div class="sd-grid">
+        <div class="sd-cell">
+          <h4>단계별 주제</h4>
+          <p><b>배움을 행동으로 — 나의 앱 한 문장</b></p>
+        </div>
+        <div class="sd-cell">
+          <h4>단계별 활동 · 진행</h4>
+          <ol><li><b>한 문장 카드 2분</b> — “나는 ( )를 ( )로 바꿨다”를 채워 쓴다.</li><li><b>3명 발표 2분</b> — 카드를 칠판에 붙이고 세 명이 읽는다(갤러리 워크).</li><li><b>다음 차시 예고 1분</b> — 3차시에 붙일 기능을 함께 확인하고 마무리한다.</li></ol>
+        </div>
+        <div class="sd-cell f">
+          <h4>적용 퍼실리테이션 기법</h4>
+          <span class="tech"><b>한 문장 통합 카드</b> + 갤러리 워크</span>
+          <p>오늘의 핵심(구조·저장·요청)과 행동(내일 아침 3분)을 한 문장 안에 묶게 합니다. 카드를 칠판에 붙여 두면 다음 차시 시작 때 회상 자료가 됩니다.</p>
+        </div>
+        <div class="sd-cell q">
+          <h4>관련 질문 · 강사 발문</h4>
+          <ul><li>“오늘 90분 전의 나와 지금의 나 사이에 <b>무엇이 생겼나요?</b>”</li><li>“이 앱을 <b>한 문장</b>으로 소개한다면?”</li><li>“3차시에 붙일 기능 하나를 <b>지금</b> 정한다면 무엇인가요?”</li></ul>
+        </div>
+      </div>
+      <div class="sd-foot"><span><b>산출물</b> · ‘나의 앱 한 문장’ 카드 (칠판 부착)</span><span><b>유의점</b> · 수업이 끝난 뒤 이 카드 사진을 단체방에 올려 주면, 다음 차시 ‘연결’의 1분 회상 자료가 됩니다.</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>수업 흐름과의 대응</h2><span class="hint">2차시 탭의 5개 블록에 8단계를 얹었습니다</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead><tr><th>2차시 수업 흐름(블록)</th><th>시간</th><th>8단계 배치</th><th>이 블록에서 하는 일</th></tr></thead>
+        <tbody>
+          <tr><td class="k">1블록 · 완성 화면 먼저 보기</td><td class="c">10분</td><td class="k">① 연결 5 + ② 경험 5</td><td>명세서 회상과 오늘 목표 설정 → 데모 체험 미션</td></tr>
+          <tr><td class="k">2블록 · 단일 HTML의 세 칸</td><td class="c">15분</td><td class="k">③ 개념화 15</td><td>세 칸 구조 강의 → 카드 분류 → 3단 프롬프트 정리</td></tr>
+          <tr><td class="k">3블록 · 5단계 구현 미션</td><td class="c">40분</td><td class="k">④ 연습 40</td><td>명단 → 검색 → 출석 → 사유 → 집계·백업</td></tr>
+          <tr><td class="k">4블록 · 짝 크로스 체험</td><td class="c">15분</td><td class="k">⑤ 성찰 10 + ⑥ 인출 5</td><td>점검·회고·즉시 수정 → 5문항과 60초 설명</td></tr>
+          <tr><td class="k">5블록 · 정리·인출 준비</td><td class="c">10분</td><td class="k">⑦ 전이 5 + ⑧ 통합 5</td><td>내일 아침 3분 카드·홈 화면 추가 → 한 문장 카드</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>질문 설계 원칙</h2><span class="hint">발문은 세 종류를 순서대로</span></div>
+    <div class="grid3">
+      <div class="box">
+        <h3>① 경험을 꺼내는 질문</h3>
+        <p>“언제, 어떤 장면이었나요?” — 정답이 없는 질문으로 시작합니다. 연결·경험 단계에서 씁니다.</p>
+      </div>
+      <div class="box">
+        <h3>② 판단을 요구하는 질문</h3>
+        <p>“무엇을 근거로 그렇게 판단했나요?” — 개념화·연습·성찰 단계에서 씁니다. 이유를 말하게 하는 것이 핵심입니다.</p>
+      </div>
+      <div class="box">
+        <h3>③ 전이를 묻는 질문</h3>
+        <p>“내일 내 현장에서는?” — 전이·통합 단계에서 씁니다. 시간·사람·동작이 들어간 답을 받습니다.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:11px">
+      <span class="ic" aria-hidden="true">💬</span>
+      <span><b>한 단계에 질문은 2~3개를 넘기지 않습니다.</b> 질문이 많아지면 수강생은 가장 쉬운 질문에만 답합니다.
+        그리고 ‘네/아니오’로 끝나는 질문 대신 <b>“무엇을 근거로”</b>를 붙여 판단을 말하게 합니다.</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>부록 · 1차시를 8단계로 설계할 경우</h2><span class="hint">같은 틀을 1차시에 적용한 대응표</span></div>
+    <div class="card scrollx">
+      <table class="t">
+        <thead><tr><th>단계</th><th>1차시에서의 주제</th><th>기법</th><th>대표 질문</th></tr></thead>
+        <tbody>
+          <tr><td class="k">① 연결</td><td>어제 수업에서 가장 번거로웠던 1분</td><td>경험 질문 Opener</td><td>“지난 수업에서 손이 가장 많이 간 일은 무엇이었나요?”</td></tr>
+          <tr><td class="k">② 경험</td><td>종이 출석부와 기존 앱을 나란히 써 보기</td><td>비교 체험(양쪽 3분씩)</td><td>“두 방식에서 각각 몇 초가 걸렸나요?”</td></tr>
+          <tr><td class="k">③ 개념화</td><td>좋은 현장 앱의 3요소(원터치·빠른 검색·기록)</td><td>포스트잇 분류·개념 지도</td><td>“불편이 ‘입력·검색·기록’ 중 어디서 생겼나요?”</td></tr>
+          <tr><td class="k">④ 연습</td><td>요구사항 명세서 쓰기(한 문장 → 조건 3개)</td><td>3단 프롬프트 초안 작성</td><td>“AI가 헷갈리지 않게 조건을 어떻게 적을까요?”</td></tr>
+          <tr><td class="k">⑤ 성찰</td><td>명세서 2인 교차 검토</td><td>짝 검토·질문 카드</td><td>“짝의 명세서에서 빠진 조건은 무엇인가요?”</td></tr>
+          <tr><td class="k">⑥ 인출</td><td>3요소를 자료 없이 말하기</td><td>빈칸 5문항·짝 설명</td><td>“좋은 앱의 3요소를 순서 없이 말해 보세요.”</td></tr>
+          <tr><td class="k">⑦ 전이</td><td>내일 아침 3분 시나리오 초안</td><td>액션 플랜 1장</td><td>“내일 아침, 무엇을 먼저 누를 것인가요?”</td></tr>
+          <tr><td class="k">⑧ 통합</td><td>‘내가 바꿀 한 가지’ 한 문장</td><td>한 문장 카드</td><td>“오늘 정한 문제를 한 문장으로 말하면?”</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
